@@ -1,0 +1,94 @@
+{
+  "nav": {
+    "umkm": "Solusi UMKM",
+    "luxury": "Web 3D & Luxury",
+    "academic": "Jasa Akademik",
+    "portfolio": "Portofolio",
+    "order": "Cara Pesan"
+  },
+  "hero": {
+    "title": "Studio Digital yang Membumi.",
+    "subtitle": "Kami merancang website fungsional, sistem otomatisasi, dan pengalaman 3D imersif yang langsung mendongkrak bisnis Anda. Tanpa buzzword, hanya hasil nyata.",
+    "cta": "Konsultasi Gratis",
+    "ctaSecondary": "Lihat Karya"
+  },
+  "umkm": {
+    "label": "Solusi UMKM",
+    "title": "Tinggalkan Cara Manual. Otomatiskan Bisnis Anda.",
+    "subtitle": "Pilih paket yang paling sesuai dengan kebutuhan operasional harian Anda.",
+    "packages": [
+      {
+        "id": "automation",
+        "title": "Web Automatisasi & Integrasi",
+        "desc": "Sinkronisasi form/order langsung ke WhatsApp, Google Sheets, CRM, atau notifikasi otomatis.",
+        "features": ["Integrasi WhatsApp API", "Sinkronisasi Google Sheets", "Notifikasi Email Otomatis"],
+        "price": "Mulai Rp 2.5jt"
+      },
+      {
+        "id": "landing",
+        "title": "Web Landing Page Bisnis",
+        "desc": "Profil usaha cepat, katalog produk, SEO lokal, tombol order langsung.",
+        "features": ["Desain Responsif", "SEO Lokal", "Katalog Produk"],
+        "price": "Mulai Rp 1.5jt"
+      },
+      {
+        "id": "resto",
+        "title": "Sistem Pemesanan & Kasir Resto",
+        "desc": "Menu digital QR/meja, keranjang pesanan real-time, status antrean dapur, rekap order.",
+        "features": ["QR Code Menu", "Real-time Order", "Dashboard Dapur"],
+        "price": "Mulai Rp 5jt"
+      },
+      {
+        "id": "finance",
+        "title": "Manajemen & Pembukuan Keuangan",
+        "desc": "Pencatatan arus kas masuk/keluar, laba-rugi otomatis, laporan stok & export spreadsheet.",
+        "features": ["Arus Kas", "Laba Rugi Otomatis", "Export Excel"],
+        "price": "Mulai Rp 3jt"
+      }
+    ],
+    "orderBtn": "Pesan Paket Ini"
+  },
+  "luxury": {
+    "label": "Web 3D & Luxury",
+    "title": "Pengalaman Imersif untuk Brand Premium.",
+    "subtitle": "Scroll-driven storytelling, depth parallax, dan preview interaktif untuk flagship showcase Anda.",
+    "cta": "Diskusikan Proyek"
+  },
+  "academic": {
+    "label": "Jasa Akademik",
+    "title": "Bantuan Profesional untuk Tugas Kuliah Anda.",
+    "subtitle": "Pembuatan aplikasi/web tugas akhir, makalah/laporan teknis, analisis data, presentasi.",
+    "deadlineLabel": "Pilih Tenggat Waktu",
+    "deadlines": ["1 Minggu", "2 Minggu", "1 Bulan"],
+    "cta": "Konsultasi Sekarang"
+  },
+  "portfolio": {
+    "label": "Portofolio",
+    "title": "Karya yang Berbicara Sendiri.",
+    "filters": {
+      "all": "Semua",
+      "umkm": "UMKM & Sistem",
+      "luxury": "Web 3D & Luxury",
+      "academic": "Tugas Kuliah"
+    },
+    "viewCase": "Lihat Studi Kasus"
+  },
+  "order": {
+    "label": "Custom Order",
+    "title": "Rancang Brief Proyek Anda.",
+    "subtitle": "Isi detail di bawah ini dan kami akan merangkumnya untuk Anda kirim via WhatsApp.",
+    "form": {
+      "name": "Nama Anda",
+      "serviceType": "Jenis Layanan",
+      "services": ["UMKM & Sistem", "Web 3D & Luxury", "Tugas Kuliah"],
+      "budget": "Estimasi Budget",
+      "deadline": "Target Selesai",
+      "features": "Fitur Tambahan",
+      "submit": "Kirim Brief via WhatsApp"
+    }
+  },
+  "footer": {
+    "desc": "Studio digital yang membumi. Kami membantu UMKM, bisnis, dan mahasiswa bertumbuh lewat teknologi yang tepat guna.",
+    "rights": "Hak Cipta Dilindungi."
+  }
+}

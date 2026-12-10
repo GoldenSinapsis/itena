@@ -1,0 +1,94 @@
+{
+  "nav": {
+    "umkm": "UMKM Solutions",
+    "luxury": "3D & Luxury Web",
+    "academic": "Academic Support",
+    "portfolio": "Portfolio",
+    "order": "How to Order"
+  },
+  "hero": {
+    "title": "A Grounded Digital Studio.",
+    "subtitle": "We craft functional websites, automation systems, and immersive 3D experiences that directly elevate your business. No buzzwords, just real results.",
+    "cta": "Free Consultation",
+    "ctaSecondary": "View Work"
+  },
+  "umkm": {
+    "label": "UMKM Solutions",
+    "title": "Leave Manual Processes. Automate Your Business.",
+    "subtitle": "Choose the package that best fits your daily operational needs.",
+    "packages": [
+      {
+        "id": "automation",
+        "title": "Web Automation & Integration",
+        "desc": "Sync forms/orders directly to WhatsApp, Google Sheets, CRM, or automated notifications.",
+        "features": ["WhatsApp API Integration", "Google Sheets Sync", "Automated Email Notifications"],
+        "price": "From $150"
+      },
+      {
+        "id": "landing",
+        "title": "Business Landing Page",
+        "desc": "Fast business profile, product catalog, local SEO, direct order buttons.",
+        "features": ["Responsive Design", "Local SEO", "Product Catalog"],
+        "price": "From $100"
+      },
+      {
+        "id": "resto",
+        "title": "Resto Ordering & POS System",
+        "desc": "Digital QR/table menu, real-time order cart, kitchen queue status, order recap.",
+        "features": ["QR Code Menu", "Real-time Order", "Kitchen Dashboard"],
+        "price": "From $350"
+      },
+      {
+        "id": "finance",
+        "title": "Financial Management & Bookkeeping",
+        "desc": "Cash flow recording, automatic profit-loss, stock reports & spreadsheet export.",
+        "features": ["Cash Flow", "Auto Profit-Loss", "Excel Export"],
+        "price": "From $200"
+      }
+    ],
+    "orderBtn": "Order This Package"
+  },
+  "luxury": {
+    "label": "3D & Luxury Web",
+    "title": "Immersive Experiences for Premium Brands.",
+    "subtitle": "Scroll-driven storytelling, depth parallax, and interactive previews for your flagship showcase.",
+    "cta": "Discuss Project"
+  },
+  "academic": {
+    "label": "Academic Support",
+    "title": "Professional Assistance for Your College Assignments.",
+    "subtitle": "Application/web development for final projects, technical papers/reports, data analysis, presentations.",
+    "deadlineLabel": "Select Deadline",
+    "deadlines": ["1 Week", "2 Weeks", "1 Month"],
+    "cta": "Consult Now"
+  },
+  "portfolio": {
+    "label": "Portfolio",
+    "title": "Work That Speaks for Itself.",
+    "filters": {
+      "all": "All",
+      "umkm": "UMKM & Systems",
+      "luxury": "3D & Luxury",
+      "academic": "Academic Projects"
+    },
+    "viewCase": "View Case Study"
+  },
+  "order": {
+    "label": "Custom Order",
+    "title": "Design Your Project Brief.",
+    "subtitle": "Fill in the details below and we will summarize them for you to send via WhatsApp.",
+    "form": {
+      "name": "Your Name",
+      "serviceType": "Service Type",
+      "services": ["UMKM & Systems", "3D & Luxury Web", "Academic Project"],
+      "budget": "Estimated Budget",
+      "deadline": "Target Completion",
+      "features": "Additional Features",
+      "submit": "Send Brief via WhatsApp"
+    }
+  },
+  "footer": {
+    "desc": "A grounded digital studio. We help UMKM, businesses, and students grow through appropriate technology.",
+    "rights": "All Rights Reserved."
+  }
+}

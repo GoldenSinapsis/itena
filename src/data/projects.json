@@ -1,0 +1,68 @@
+[
+  {
+    "id": 1,
+    "title": "PergiJauh Luxury",
+    "category": "luxury",
+    "client": "PergiJauh Travel",
+    "problem": "Membutuhkan showcase premium untuk paket travel mewah dengan pengalaman visual yang belum pernah ada di pasar.",
+    "solution": "Membangun website scroll-driven 3D dengan depth parallax, animasi WebGL, dan preview destinasi interaktif.",
+    "stack": ["React", "Three.js", "GSAP", "Tailwind"],
+    "media": "/projects/pergijauh.jpg",
+    "video": "/projects/pergijauh.mp4"
+  },
+  {
+    "id": 2,
+    "title": "Gacoan-style Resto System",
+    "category": "umkm",
+    "client": "Mie Pedas Pak Budi",
+    "problem": "Antrean panjang dan pesanan yang sering tertukar karena proses manual.",
+    "solution": "Sistem pemesanan QR per meja, real-time kitchen display, dan rekap order harian otomatis.",
+    "stack": ["React", "Node.js", "Socket.io", "Tailwind"],
+    "media": "/projects/resto.jpg",
+    "video": "/projects/resto.mp4"
+  },
+  {
+    "id": 3,
+    "title": "BukuWarung UMKM",
+    "category": "umkm",
+    "client": "Toko Kelontong Bu Sri",
+    "problem": "Pembukuan manual yang rawan error dan sulit melihat laba rugi.",
+    "solution": "Aplikasi pembukuan sederhana dengan pencatatan arus kas, laba rugi otomatis, dan export Excel.",
+    "stack": ["React", "Firebase", "Tailwind"],
+    "media": "/projects/keuangan.jpg",
+    "video": "/projects/keuangan.mp4"
+  },
+  {
+    "id": 4,
+    "title": "AutoOrder WA Integration",
+    "category": "umkm",
+    "client": "Katering Sehat Maya",
+    "problem": "Pesanan via WhatsApp sering terlewat dan tidak tercatat.",
+    "solution": "Integrasi form order langsung ke WhatsApp API dan sinkronisasi ke Google Sheets.",
+    "stack": ["React", "WhatsApp API", "Google Sheets API"],
+    "media": "/projects/automation.jpg",
+    "video": "/projects/automation.mp4"
+  },
+  {
+    "id": 5,
+    "title": "Sistem Informasi Tugas Akhir",
+    "category": "academic",
+    "client": "Mahasiswa Teknik Informatika",
+    "problem": "Membutuhkan aplikasi web untuk tugas akhir dengan deadline 2 minggu.",
+    "solution": "Pengembangan aplikasi CRUD lengkap dengan dokumentasi, laporan teknis, dan presentasi.",
+    "stack": ["React", "Laravel", "MySQL"],
+    "media": "/projects/akademik.jpg",
+    "video": "/projects/akademik.mp4"
+  },
+  {
+    "id": 6,
+    "title": "Dashboard Analisis Data",
+    "category": "academic",
+    "client": "Mahasiswa Manajemen",
+    "problem": "Kesulitan memvisualisasikan data penelitian untuk presentasi.",
+    "solution": "Dashboard interaktif dengan chart, filter dinamis, dan export PDF.",
+    "stack": ["React", "Chart.js", "Tailwind"],
+    "media": "/projects/analisis.jpg",
+    "video": "/projects/analisis.mp4"
+  }
+]

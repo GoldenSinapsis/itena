@@ -1,0 +1,58 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+@config "../tailwind.config.js";
+@import "tailwindcss";
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-surface text-on-surface antialiased;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  }
+}
+
+/* Definisikan utility dasar */
+@utility m3-card {
+  @apply bg-surface-container-low rounded-m3-xl p-6 transition-all duration-300;
+}
+
+@utility m3-card-hover {
+  @apply hover:bg-surface-container hover:shadow-[0_4px_20px_rgba(0,0,0,0.05)] hover:-translate-y-1;
+}
+
+@utility m3-btn {
+  @apply inline-flex items-center justify-center px-6 py-3 rounded-m3-full font-medium transition-all duration-300 active:scale-95;
+}
+
+/* 
+  Perbaikan: Jangan @apply m3-btn di sini.
+  Tulis ulang utility dasarnya secara langsung, atau gunakan CSS native.
+*/
+@utility m3-btn-primary {
+  @apply inline-flex items-center justify-center px-6 py-3 rounded-m3-full font-medium transition-all duration-300 active:scale-95;
+  @apply bg-primary text-on-primary hover:bg-primary/90 hover:shadow-lg;
+}
+
+@utility m3-btn-tonal {
+  @apply inline-flex items-center justify-center px-6 py-3 rounded-m3-full font-medium transition-all duration-300 active:scale-95;
+  @apply bg-secondary-container text-on-secondary-container hover:bg-secondary-container/80;
+}
+
+@utility m3-btn-outline {
+  @apply inline-flex items-center justify-center px-6 py-3 rounded-m3-full font-medium transition-all duration-300 active:scale-95;
+  @apply border border-outline text-on-surface hover:bg-surface-container-low;
+}
+
+/* Utility chip tidak memiliki dependensi berantai, jadi aman */
+@utility m3-chip {
+  @apply px-4 py-2 rounded-m3-full text-sm font-medium transition-all duration-300 cursor-pointer border border-outline-variant;
+}
+
+@utility m3-chip-active {
+  @apply bg-primary-container text-on-primary-container border-primary-container;
+}
+
+@utility m3-chip-inactive {
+  @apply bg-transparent text-on-surface-variant hover:bg-surface-container-low;
+}
