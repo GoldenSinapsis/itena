@@ -1,5 +1,6 @@
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
 import useLenis from './hooks/useLenis';
+import { AppProvider } from './context/AppContext';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
 import UmkmSection from './components/UmkmSection';
@@ -21,17 +22,19 @@ export default function App() {
   useLenis();
 
   return (
-    <div className="min-h-screen">
-      <Navbar t={t} lang={lang} setLang={setLang} />
-      <main>
-        <Hero t={t} />
-        <UmkmSection t={t} />
-        <Luxury3dSection t={t} />
-        <AcademicSection t={t} />
-        <PortfolioSection t={t} />
-        <OrderBuilderSection t={t} />
-      </main>
-      <Footer t={t} />
-    </div>
+    <AppProvider>
+      <div className="min-h-screen">
+        <Navbar t={t} lang={lang} setLang={setLang} />
+        <main>
+          <Hero t={t} />
+          <UmkmSection t={t} />
+          <Luxury3dSection t={t} />
+          <AcademicSection t={t} />
+          <PortfolioSection t={t} />
+          <OrderBuilderSection t={t} />
+        </main>
+        <Footer t={t} />
+      </div>
+    </AppProvider>
   );
 }

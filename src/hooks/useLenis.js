@@ -5,10 +5,18 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
 gsap.registerPlugin(ScrollTrigger);
 
+export const scrollEvents = new EventTarget();
+
 export default function useLenis() {
   const lenisRef = useRef(null);
 
   useEffect(() => {
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (prefersReducedMotion) {
+      ScrollTrigger.refresh();
+      return;
+    }
+
     const lenis = new Lenis({
       duration: 1.2,
       easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
@@ -19,15 +27,22 @@ export default function useLenis() {
 
     lenis.on('scroll', ScrollTrigger.update);
 
-    gsap.ticker.add((time) => {
+    const raf = (time) => {
       lenis.raf(time * 1000);
-    });
-
+    };
+    gsap.ticker.add(raf);
     gsap.ticker.lagSmoothing(0);
+
+    const handleRefresh = () => {
+      lenis.resize();
+      ScrollTrigger.refresh();
+    };
+    scrollEvents.addEventListener('refresh', handleRefresh);
 
     return () => {
       lenis.destroy();
-      gsap.ticker.remove(lenis.raf);
+      gsap.ticker.remove(raf);
+      scrollEvents.removeEventListener('refresh', handleRefresh);
     };
   }, []);
 

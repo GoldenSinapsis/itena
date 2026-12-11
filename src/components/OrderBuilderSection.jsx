@@ -1,8 +1,10 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { motion } from 'motion/react';
 import { Send } from 'lucide-react';
+import { useApp } from '../context/AppContext';
 
 export default function OrderBuilderSection({ t }) {
+  const { selectedPackage } = useApp();
   const [form, setForm] = useState({
     name: '',
     service: t.order.form.services[0],
@@ -10,6 +12,16 @@ export default function OrderBuilderSection({ t }) {
     deadline: '',
     features: '',
   });
+
+  useEffect(() => {
+    if (selectedPackage) {
+      setForm((prev) => ({
+        ...prev,
+        service: t.order.form.services[0],
+        features: selectedPackage.title,
+      }));
+    }
+  }, [selectedPackage, t.order.form.services]);
 
   const handleSubmit = (e) => {
     e.preventDefault();
@@ -19,10 +31,11 @@ export default function OrderBuilderSection({ t }) {
 
   return (
     <section id="order" className="py-24 px-4 sm:px-6 lg:px-8 max-w-3xl mx-auto">
-      <div className="text-center mb-12">
-        <span className="text-sm font-semibold text-primary uppercase tracking-wider">{t.order.label}</span>
-        <h2 className="text-4xl sm:text-5xl font-bold text-on-surface mt-4 mb-4">{t.order.title}</h2>
-        <p className="text-lg text-on-surface-variant">{t.order.subtitle}</p>
+      <div className="mb-12">
+        <h2 className="text-4xl sm:text-5xl font-bold tracking-tight leading-[1.1] text-on-surface mb-4">
+          {t.order.title}
+        </h2>
+        <p className="text-lg text-on-surface-variant leading-relaxed">{t.order.subtitle}</p>
       </div>
 
       <motion.form
@@ -30,7 +43,8 @@ export default function OrderBuilderSection({ t }) {
         initial={{ opacity: 0, y: 20 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true }}
-        className="m3-card bg-surface-container-low p-8 sm:p-10 space-y-6"
+        transition={{ type: 'spring', stiffness: 420, damping: 32 }}
+        className="bg-surface-container-low rounded-m3-xl p-8 sm:p-10 space-y-6"
       >
         <div>
           <label className="block text-sm font-medium text-on-surface mb-2">{t.order.form.name}</label>

@@ -1,6 +1,7 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { motion } from 'motion/react';
-import { Menu, X, Globe } from 'lucide-react';
+import { Menu, X } from 'lucide-react';
+import { scrollEvents } from '../hooks/useLenis';
 
 export default function Navbar({ t, lang, setLang }) {
   const [isOpen, setIsOpen] = useState(false);
@@ -13,12 +14,21 @@ export default function Navbar({ t, lang, setLang }) {
     { key: 'order', href: '#order' },
   ];
 
+  useEffect(() => {
+    scrollEvents.dispatchEvent(new Event('refresh'));
+  }, [lang]);
+
   return (
-    <header className="fixed top-0 left-0 right-0 z-50 bg-surface/80 backdrop-blur-md border-b border-outline-variant/30">
+    <header className="fixed top-0 left-0 right-0 z-50 bg-surface/90 backdrop-blur-md">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-20">
           <a href="#" className="flex items-center gap-3">
-            <img src="/assets/logo.png" alt="itena." className="h-10 w-10 object-contain" onError={(e) => { e.target.style.display = 'none'; }} />
+            <img
+              src="/assets/logo.png"
+              alt="itena."
+              className="h-9 w-9 object-contain"
+              onError={(e) => { e.target.style.display = 'none'; }}
+            />
             <span className="text-2xl font-bold tracking-tight text-on-surface">itena.</span>
           </a>
 
@@ -48,7 +58,7 @@ export default function Navbar({ t, lang, setLang }) {
                     <motion.div
                       layoutId="lang-pill"
                       className="absolute inset-0 bg-primary rounded-m3-full"
-                      transition={{ type: 'spring', stiffness: 400, damping: 30 }}
+                      transition={{ type: 'spring', stiffness: 420, damping: 32 }}
                     />
                   )}
                   <span className="relative z-10">{l}</span>
@@ -60,6 +70,7 @@ export default function Navbar({ t, lang, setLang }) {
           <button
             className="md:hidden p-2 rounded-m3-full hover:bg-surface-container-low"
             onClick={() => setIsOpen(!isOpen)}
+            aria-label="Toggle menu"
           >
             {isOpen ? <X size={24} /> : <Menu size={24} />}
           </button>
@@ -71,9 +82,9 @@ export default function Navbar({ t, lang, setLang }) {
           initial={{ opacity: 0, height: 0 }}
           animate={{ opacity: 1, height: 'auto' }}
           exit={{ opacity: 0, height: 0 }}
-          className="md:hidden bg-surface border-t border-outline-variant/30"
+          className="md:hidden bg-surface overflow-hidden"
         >
-          <div className="px-4 py-4 space-y-2">
+          <div className="px-4 py-4 space-y-1">
             {navItems.map((item) => (
               <a
                 key={item.key}
@@ -84,14 +95,13 @@ export default function Navbar({ t, lang, setLang }) {
                 {t.nav[item.key]}
               </a>
             ))}
-            <div className="flex items-center gap-2 pt-2 border-t border-outline-variant/30">
-              <Globe size={16} className="text-on-surface-variant" />
+            <div className="flex items-center gap-2 pt-4">
               {['id', 'en'].map((l) => (
                 <button
                   key={l}
                   onClick={() => setLang(l)}
-                  className={`px-3 py-1.5 rounded-m3-full text-xs font-semibold uppercase ${
-                    lang === l ? 'bg-primary text-on-primary' : 'text-on-surface-variant'
+                  className={`px-4 py-2 rounded-m3-full text-xs font-semibold uppercase transition-colors ${
+                    lang === l ? 'bg-primary text-on-primary' : 'bg-surface-container-low text-on-surface-variant'
                   }`}
                 >
                   {l}
