@@ -1,7 +1,7 @@
 {
   "nav": {
     "umkm": "UMKM Solutions",
-    "luxury": "3D & Luxury Web",
+    "luxury": "3D Configurator",
     "academic": "Academic Support",
     "portfolio": "Portfolio",
     "order": "How to Order"
@@ -49,10 +49,10 @@
     "orderBtn": "Order This Package"
   },
   "luxury": {
-    "label": "3D & Luxury Web",
-    "title": "Immersive Experiences for Premium Brands.",
-    "subtitle": "Scroll-driven storytelling, depth parallax, and interactive previews for your flagship showcase.",
-    "cta": "Discuss Project"
+    "label": "3D Car Configurator",
+    "title": "See Parts Fitted Before You Buy.",
+    "subtitle": "Interactive 3D preview, real-time fitment matching by make, model, and year. Make sure it fits before checkout.",
+    "cta": "Check Part Fitment"
   },
   "academic": {
     "label": "Academic Support",
@@ -68,7 +68,7 @@
     "filters": {
       "all": "All",
       "umkm": "UMKM & Systems",
-      "luxury": "3D & Luxury",
+      "luxury": "3D Configurator",
       "academic": "Academic Projects"
     },
     "viewCase": "View Case Study"
@@ -80,7 +80,7 @@
     "form": {
       "name": "Your Name",
       "serviceType": "Service Type",
-      "services": ["UMKM & Systems", "3D & Luxury Web", "Academic Project"],
+      "services": ["UMKM & Systems", "3D Configurator", "Academic Project"],
       "budget": "Estimated Budget",
       "deadline": "Target Completion",
       "features": "Additional Features",

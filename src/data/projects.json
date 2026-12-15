@@ -1,15 +1,15 @@
 [
-{
-  "id": 1,
-  "title": "AutoFit Performance",
-  "category": "luxury",
-  "client": "Garage Kustom Jaya",
-  "problem": "Pembeli part modifikasi sering salah beli karena tidak tahu apakah part cocok dengan tipe mobil, tahun, dan spek mesin mereka. Proses konsultasi manual via chat juga lambat dan bikin calon pembeli kabur.",
-  "solution": "Membangun showcase part aftermarket dengan preview 3D interaktif, pencocokan fitment real-time berdasarkan merk/model/tahun mesin, simulasi visual part terpasang di bodi mobil, serta kalkulator kompatibilitas dan estimasi performa sebelum checkout.",
-  "stack": ["React", "Three.js", "GSAP", "Tailwind"],
-  "media": "/projects/pergijauh.png",
-  "video": "/projects/pergijauh.mp4"
-},
+  {
+    "id": 1,
+    "title": "AutoFit Performance",
+    "category": "luxury",
+    "client": "Garage Go Far",
+    "problem": "Pembeli part modifikasi sering salah beli karena tidak tahu apakah part cocok dengan tipe mobil, tahun, dan spek mesin mereka. Proses konsultasi manual via chat juga lambat dan bikin calon pembeli kabur.",
+    "solution": "Membangun showcase part aftermarket dengan preview 3D interaktif, pencocokan fitment real-time berdasarkan merk/model/tahun mesin, simulasi visual part terpasang di bodi mobil, serta kalkulator kompatibilitas dan estimasi performa sebelum checkout.",
+    "stack": ["React", "Three.js", "GSAP", "Tailwind"],
+    "media": "/projects/autofit.png",
+    "video": "/projects/autofit.mp4"
+  },
   {
     "id": 2,
     "title": "Gacoan-style Resto System",
