@@ -1,13 +1,17 @@
 import { useEffect, useRef } from 'react';
 import { gsap } from 'gsap';
-import { ArrowRight, ArrowUpRight, GraduationCap, Sparkles, Store } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, Sparkles } from 'lucide-react';
 import projects from '../data/projects.json';
 
-const categoryDetails = {
-  luxury: { Icon: Sparkles },
-  umkm: { Icon: Store },
-  academic: { Icon: GraduationCap },
-};
+const featuredProjectOrder = [
+  'AutoFit Performance',
+  'notefloww',
+  'AKSI',
+  'Peminjaman Barang',
+  'VitaTrack',
+];
+const featuredProjects = featuredProjectOrder.flatMap((title) =>
+  projects.filter((project) => project.title === title));
 
 export default function Hero({ t }) {
   const containerRef = useRef(null);
@@ -25,7 +29,7 @@ export default function Hero({ t }) {
       gsap.from(subtitleRef.current, { y: 30, opacity: 0, duration: 0.75, delay: 0.1, ease: 'power3.out' });
       gsap.from(ctaRef.current, { y: 20, opacity: 0, duration: 0.6, delay: 0.2, ease: 'power3.out' });
       gsap.from(cardsRef.current.children, {
-        y: 40, opacity: 0, duration: 0.6, stagger: 0.1, delay: 0.3, ease: 'power3.out',
+        opacity: 0, duration: 0.6, stagger: 0.1, delay: 0.3, ease: 'power3.out',
       });
     }, containerRef);
     return () => ctx.revert();
@@ -52,27 +56,20 @@ export default function Hero({ t }) {
       </div>
 
       <div ref={cardsRef} className="hero-showcase__projects" role="group" aria-label={t.hero.projectsLabel}>
-        {projects.slice(0, 5).map((project) => {
-          const { Icon } = categoryDetails[project.category];
+        {featuredProjects.map((project, index) => {
           const label = t.nav[project.category];
           return (
             <a
               key={project.id}
               href="#portfolio"
-              className={`hero-project-card hero-project-card--${project.category}`}
+              className="hero-project-card"
               aria-label={`${project.title} — ${t.hero.projectsLabel}`}
             >
               <div className="hero-project-card__art" aria-hidden="true">
+                <img className="hero-project-card__image" src={project.media} alt="" loading="lazy" />
+                <span className="hero-project-card__image-shade" />
                 <span className="hero-project-card__category">{label}</span>
-                <div className="hero-project-card__visual">
-                  <span className="hero-project-card__orb" />
-                  <span className="hero-project-card__window">
-                    <Icon size={28} strokeWidth={1.5} />
-                    <span className="hero-project-card__window-lines" />
-                  </span>
-                  <span className="hero-project-card__sparkle">✳</span>
-                </div>
-                <span className="hero-project-card__number">0{project.id}</span>
+                <span className="hero-project-card__number">{String(index + 1).padStart(2, '0')}</span>
               </div>
               <div className="hero-project-card__caption">
                 <span>{project.client}</span>

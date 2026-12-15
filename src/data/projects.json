@@ -12,57 +12,62 @@
   },
   {
     "id": 2,
-    "title": "Gacoan-style Resto System",
-    "category": "umkm",
-    "client": "Mie Pedas Pak Budi",
-    "problem": "Antrean panjang dan pesanan yang sering tertukar karena proses manual.",
-    "solution": "Sistem pemesanan QR per meja, real-time kitchen display, dan rekap order harian otomatis.",
-    "stack": ["React", "Node.js", "Socket.io", "Tailwind"],
-    "media": "/projects/resto.jpg",
-    "video": "/projects/resto.mp4"
+    "title": "notefloww",
+    "category": "academic",
+    "client": "Platform produktivitas untuk pelajar dan mahasiswa",
+    "problem": "Catatan dan tugas masih tersebar di berbagai tempat sehingga sulit dikelola dan dipantau.",
+    "solution": "Aplikasi pencatatan dan pengelolaan tugas dalam satu tempat, dengan tampilan yang membantu pengguna tetap terorganisir.",
+    "stack": ["Laravel", "JavaScript", "HTML & CSS", "MySQL"],
+    "media": "/projects/notefloww_pencatatan_tugas(website).png"
   },
   {
     "id": 3,
-    "title": "BukuWarung UMKM",
-    "category": "umkm",
-    "client": "Toko Kelontong Bu Sri",
-    "problem": "Pembukuan manual yang rawan error dan sulit melihat laba rugi.",
-    "solution": "Aplikasi pembukuan sederhana dengan pencatatan arus kas, laba rugi otomatis, dan export Excel.",
-    "stack": ["React", "Firebase", "Tailwind"],
-    "media": "/projects/keuangan.jpg",
-    "video": "/projects/keuangan.mp4"
+    "title": "VitaTrack",
+    "category": "academic",
+    "client": "Pengguna yang ingin memantau kebiasaan hidup sehat",
+    "problem": "Pengguna kesulitan mencatat aktivitas dan melihat konsistensi kebiasaan sehat dari waktu ke waktu.",
+    "solution": "Aplikasi untuk mencatat aktivitas harian dan memantau perkembangan kebiasaan sehat melalui satu dashboard.",
+    "stack": ["Laravel", "JavaScript", "HTML & CSS", "MySQL"],
+    "media": "/projects/vitatrack(website).png"
   },
   {
     "id": 4,
-    "title": "AutoOrder WA Integration",
-    "category": "umkm",
-    "client": "Katering Sehat Maya",
-    "problem": "Pesanan via WhatsApp sering terlewat dan tidak tercatat.",
-    "solution": "Integrasi form order langsung ke WhatsApp API dan sinkronisasi ke Google Sheets.",
-    "stack": ["React", "WhatsApp API", "Google Sheets API"],
-    "media": "/projects/automation.jpg",
-    "video": "/projects/automation.mp4"
+    "title": "Peminjaman Barang",
+    "category": "academic",
+    "client": "Organisasi dengan inventaris barang bersama",
+    "problem": "Pencatatan peminjaman barang secara manual menyulitkan pemantauan ketersediaan dan pengembalian.",
+    "solution": "Aplikasi untuk mencatat transaksi peminjaman, status barang, dan jadwal pengembalian.",
+    "stack": ["Laravel", "JavaScript", "HTML & CSS", "MySQL"],
+    "media": "/projects/peminjaman_barang(website).png"
   },
   {
     "id": 5,
-    "title": "Sistem Informasi Tugas Akhir",
+    "title": "Peminjaman Buku",
     "category": "academic",
-    "client": "Mahasiswa Teknik Informatika",
-    "problem": "Membutuhkan aplikasi web untuk tugas akhir dengan deadline 2 minggu.",
-    "solution": "Pengembangan aplikasi CRUD lengkap dengan dokumentasi, laporan teknis, dan presentasi.",
-    "stack": ["React", "Laravel", "MySQL"],
-    "media": "/projects/akademik.jpg",
-    "video": "/projects/akademik.mp4"
+    "client": "Perpustakaan atau komunitas literasi",
+    "problem": "Pengelolaan koleksi dan transaksi peminjaman buku membutuhkan pencatatan yang lebih teratur.",
+    "solution": "Aplikasi untuk mengelola data buku, peminjaman, dan pengembalian dalam satu sistem.",
+    "stack": ["Laravel", "JavaScript", "HTML & CSS", "MySQL"],
+    "media": "/projects/peminjaman_buku(website).png"
+  },
+  {
+    "id": 7,
+    "title": "AKSI",
+    "category": "umkm",
+    "client": "Tim operasional internal",
+    "problem": "Informasi karyawan dan proses administrasi internal membutuhkan alur kerja yang lebih terorganisir.",
+    "solution": "Aplikasi karyawan internal dengan alur kerja dan otomatisasi yang terhubung ke layanan Microsoft 365.",
+    "stack": ["PowerApps", "PowerAutomate", "SharePoint", "Microsoft 365"],
+    "media": "/projects/AKSI_aplikasi_karyawan_internal(Power Apps).png"
   },
   {
     "id": 6,
-    "title": "Dashboard Analisis Data",
-    "category": "academic",
-    "client": "Mahasiswa Manajemen",
-    "problem": "Kesulitan memvisualisasikan data penelitian untuk presentasi.",
-    "solution": "Dashboard interaktif dengan chart, filter dinamis, dan export PDF.",
-    "stack": ["React", "Chart.js", "Tailwind"],
-    "media": "/projects/analisis.jpg",
-    "video": "/projects/analisis.mp4"
+    "title": "mrdevshop",
+    "category": "umkm",
+    "client": "Toko online",
+    "problem": "Informasi produk dan proses pemesanan belum terpusat dalam satu kanal online.",
+    "solution": "Website toko online untuk menampilkan katalog produk dan memudahkan pelanggan melakukan pemesanan.",
+    "stack": ["Laravel", "JavaScript", "HTML & CSS", "MySQL"],
+    "media": "/projects/image.png"
   }
 ]

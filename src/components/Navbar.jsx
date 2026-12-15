@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { motion } from 'motion/react';
 import { Menu, X } from 'lucide-react';
 import { scrollEvents } from '../hooks/useLenis';
@@ -20,96 +20,88 @@ export default function Navbar({ t, lang, setLang }) {
   }, [lang]);
 
   return (
-    <header className="fixed top-0 left-0 right-0 z-50 bg-surface/90 backdrop-blur-md">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between h-20">
-        <a href="#" className="flex items-center">
-        <img
-            src={logo}
-            alt="itena."
-            className="h-12 w-auto object-contain rounded-xl"
-        />
+    <header className={`site-header${isOpen ? ' site-header--open' : ''}`}>
+      <div className="site-navbar">
+        <a href="#" className="site-navbar__brand" aria-label="itena home">
+          <img src={logo} alt="itena." />
         </a>
 
-          <nav className="hidden md:flex items-center gap-1">
+        <nav className="site-navbar__desktop-nav" aria-label="Main navigation">
+          <div className="site-navbar__links">
             {navItems.map((item) => (
-              <a
-                key={item.key}
-                href={item.href}
-                className="px-4 py-2 rounded-m3-full text-sm font-medium text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-colors"
-              >
+              <a key={item.key} href={item.href} className="site-navbar__link">
                 {t.nav[item.key]}
               </a>
             ))}
-          </nav>
-
-          <div className="hidden md:flex items-center gap-3">
-            <div className="flex items-center bg-surface-container-low rounded-m3-full p-1">
-              {['id', 'en'].map((l) => (
-                <button
-                  key={l}
-                  onClick={() => setLang(l)}
-                  className={`relative px-3 py-1.5 rounded-m3-full text-xs font-semibold uppercase transition-colors ${
-                    lang === l ? 'text-on-primary' : 'text-on-surface-variant'
-                  }`}
-                >
-                  {lang === l && (
-                    <motion.div
-                      layoutId="lang-pill"
-                      className="absolute inset-0 bg-primary rounded-m3-full"
-                      transition={{ type: 'spring', stiffness: 420, damping: 32 }}
-                    />
-                  )}
-                  <span className="relative z-10">{l}</span>
-                </button>
-              ))}
-            </div>
           </div>
+        </nav>
 
-          <button
-            className="md:hidden p-2 rounded-m3-full hover:bg-surface-container-low"
-            onClick={() => setIsOpen(!isOpen)}
-            aria-label="Toggle menu"
-          >
-            {isOpen ? <X size={24} /> : <Menu size={24} />}
-          </button>
+        <div className="site-navbar__desktop-languages" aria-label="Language">
+          {['id', 'en'].map((l) => (
+            <button
+              key={l}
+              onClick={() => setLang(l)}
+              className={`site-navbar__language${lang === l ? ' is-active' : ''}`}
+            >
+              {lang === l && (
+                <motion.span
+                  layoutId="lang-pill"
+                  className="site-navbar__language-pill"
+                  transition={{ type: 'spring', stiffness: 420, damping: 32 }}
+                />
+              )}
+              <span className="site-navbar__language-label">{l}</span>
+            </button>
+          ))}
         </div>
-      </div>
 
-      {isOpen && (
-        <motion.div
-          initial={{ opacity: 0, height: 0 }}
-          animate={{ opacity: 1, height: 'auto' }}
-          exit={{ opacity: 0, height: 0 }}
-          className="md:hidden bg-surface overflow-hidden"
+        <button
+          className="site-navbar__toggle"
+          onClick={() => setIsOpen(!isOpen)}
+          aria-label={isOpen ? 'Close menu' : 'Open menu'}
+          aria-expanded={isOpen}
+          aria-controls="mobile-navigation"
         >
-          <div className="px-4 py-4 space-y-1">
-            {navItems.map((item) => (
-              <a
-                key={item.key}
-                href={item.href}
-                onClick={() => setIsOpen(false)}
-                className="block px-4 py-3 rounded-m3-lg text-on-surface-variant hover:bg-surface-container-low"
-              >
-                {t.nav[item.key]}
-              </a>
-            ))}
-            <div className="flex items-center gap-2 pt-4">
+          {isOpen ? <X size={21} /> : <Menu size={21} />}
+        </button>
+
+        {isOpen && (
+          <motion.div
+            id="mobile-navigation"
+            initial={{ opacity: 0, height: 0 }}
+            animate={{ opacity: 1, height: 'auto' }}
+            exit={{ opacity: 0, height: 0 }}
+            className="site-navbar__mobile-menu"
+          >
+            <nav aria-label="Mobile navigation">
+              {navItems.map((item) => (
+                <a
+                  key={item.key}
+                  href={item.href}
+                  onClick={() => setIsOpen(false)}
+                  className="site-navbar__mobile-link"
+                >
+                  {t.nav[item.key]}
+                </a>
+              ))}
+            </nav>
+            <div className="site-navbar__mobile-languages" aria-label="Language">
               {['id', 'en'].map((l) => (
                 <button
                   key={l}
-                  onClick={() => setLang(l)}
-                  className={`px-4 py-2 rounded-m3-full text-xs font-semibold uppercase transition-colors ${
-                    lang === l ? 'bg-primary text-on-primary' : 'bg-surface-container-low text-on-surface-variant'
-                  }`}
+                  onClick={() => {
+                    setLang(l);
+                    setIsOpen(false);
+                  }}
+                  className={`site-navbar__mobile-language${lang === l ? ' is-active' : ''}`}
                 >
                   {l}
                 </button>
               ))}
             </div>
-          </div>
-        </motion.div>
-      )}
+          </motion.div>
+        )}
+      </div>
     </header>
   );
 }
