@@ -7,6 +7,7 @@ import UmkmSection from './components/UmkmSection';
 import Luxury3dSection from './components/Luxury3dSection';
 import AcademicSection from './components/AcademicSection';
 import PortfolioSection from './components/PortfolioSection';
+import DeveloperSection from './components/DeveloperSection';
 import OrderBuilderSection from './components/OrderBuilderSection';
 import Footer from './components/Footer';
 
@@ -30,7 +31,8 @@ export default function App() {
           <UmkmSection t={t} />
           <Luxury3dSection t={t} />
           <AcademicSection t={t} />
-          <PortfolioSection t={t} />
+          <PortfolioSection t={t} lang={lang} />
+          <DeveloperSection t={t} />
           <OrderBuilderSection t={t} />
         </main>
         <Footer t={t} />
