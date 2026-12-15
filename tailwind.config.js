@@ -7,29 +7,45 @@ export default {
   theme: {
     extend: {
       colors: {
-        surface: "#FDF8F5",
-        "surface-dim": "#E8DED8",
+        // ===== Base brand =====
+        // Putih : #FAF8F5
+        // Oren  : #E3A857
+        // Ungu  : #493474
+
+        // Surface (putih hangat)
+        surface: "#FAF8F5",
+        "surface-dim": "#EDE6DF",
         "surface-container-lowest": "#FFFFFF",
-        "surface-container-low": "#F7EFEB",
-        "surface-container": "#F1E7E1",
-        "surface-container-high": "#EBDFD8",
-        "surface-container-highest": "#E5D7CF",
-        "on-surface": "#1F1A17",
-        "on-surface-variant": "#4F453F",
-        outline: "#81756E",
-        "outline-variant": "#D4C3B9",
-        primary: "#6D4A8A",
+        "surface-container-low": "#F5F1EC",
+        "surface-container": "#EFEAE3",
+        "surface-container-high": "#E8E1D9",
+        "surface-container-highest": "#E1D8CF",
+
+        // Text
+        "on-surface": "#1E1A17",
+        "on-surface-variant": "#57504A",
+        outline: "#8A8078",
+        "outline-variant": "#D6CCC3",
+
+        // Primary — Ungu #493474
+        primary: "#493474",
         "on-primary": "#FFFFFF",
-        "primary-container": "#EADDFF",
-        "on-primary-container": "#21005D",
-        secondary: "#625B71",
+        "primary-container": "#E6DDF2",
+        "on-primary-container": "#231040",
+
+        // Secondary — turunan ungu (lebih lembut)
+        secondary: "#635879",
         "on-secondary": "#FFFFFF",
-        "secondary-container": "#E8DEF8",
-        "on-secondary-container": "#1D192B",
-        tertiary: "#C98A2E",
-        "on-tertiary": "#FFFFFF",
-        "tertiary-container": "#FFDDB3",
-        "on-tertiary-container": "#2D1600",
+        "secondary-container": "#E8E1F0",
+        "on-secondary-container": "#1E1926",
+
+        // Tertiary — Oren #E3A857
+        tertiary: "#E3A857",
+        "on-tertiary": "#2B1D06",
+        "tertiary-container": "#FBEAD0",
+        "on-tertiary-container": "#3A2708",
+
+        // Error
         error: "#BA1A1A",
         "on-error": "#FFFFFF",
       },

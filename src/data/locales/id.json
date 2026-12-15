@@ -4,6 +4,7 @@
     "luxury": "3D Configurator",
     "academic": "Jasa Akademik",
     "portfolio": "Portofolio",
+    "developer": "Tim Developer",
     "order": "Cara Pesan"
   },
   "hero": {
@@ -73,7 +74,39 @@
       "luxury": "3D Configurator",
       "academic": "Tugas Kuliah"
     },
-    "viewCase": "Lihat Studi Kasus"
+    "viewCase": "Lihat Studi Kasus",
+    "modal": {
+      "client": "Klien",
+      "problem": "Masalah",
+      "solution": "Solusi",
+      "stack": "Tech Stack",
+      "close": "Tutup"
+    }
+  },
+  "developer": {
+    "label": "Tim Developer",
+    "title": "Dua Developer di Balik itena.",
+    "subtitle": "Kami berdua yang menangani proyek dari awal hingga selesai — dengan stack yang saling melengkapi, dari back-office hingga front-end dan otomasi AI.",
+    "stackLabel": "Tech Stack",
+    "certLabel": "Sertifikasi",
+    "contactLabel": "Kontak",
+    "footerNote": "Butuh proyek yang butuh kolaborasi keduanya? Langsung chat kami aja.",
+    "cta": "Konsultasi dengan Tim",
+    "contactTeamMessage": "Halo itena., saya ingin konsultasi proyek dengan tim developer.",
+    "profiles": {
+      "mrdev": {
+        "role": "Web Developer",
+        "bio": "Developer yang fokus pada back-office system dan aplikasi internal. Terbiasa menangani CRUD, integrasi RESTful API, debugging, dan implementasi kebutuhan bisnis jadi fitur fungsional — dari Laravel hingga ASP.NET MVC.",
+        "highlight": "Berpengalaman di dua perusahaan: Pro Int Dinamika (ASP.NET MVC, C#) dan Inovasi Teknologi Indonesia (Laravel back-office, POS, ticketing CS).",
+        "certs": ["BNSP Junior Web Programmer", "BNSP Software Development"]
+      },
+      "ramforge": {
+        "role": "Front-End & AI Automation",
+        "bio": "Front-End Web Developer yang juga aktif di dunia AI Automation. Fokus pada React, Tailwind, dan workflow N8N — menggabungkan antarmuka yang rapi dengan otomasi pintar di belakangnya.",
+        "highlight": "Magang 1 tahun di PT Exorty Starcore: ReactJS, Jinja HTML, Tailwind, Bootstrap — plus eksperimen AI (N8N workflow, Python ML, FastAPI).",
+        "certs": []
+      }
+    }
   },
   "order": {
     "label": "Custom Order",

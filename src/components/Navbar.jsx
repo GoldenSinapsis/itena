@@ -12,6 +12,7 @@ export default function Navbar({ t, lang, setLang }) {
     { key: 'luxury', href: '#luxury' },
     { key: 'academic', href: '#academic' },
     { key: 'portfolio', href: '#portfolio' },
+    { key: 'developer', href: '#developer' },
     { key: 'order', href: '#order' },
   ];
 
@@ -89,10 +90,7 @@ export default function Navbar({ t, lang, setLang }) {
               {['id', 'en'].map((l) => (
                 <button
                   key={l}
-                  onClick={() => {
-                    setLang(l);
-                    setIsOpen(false);
-                  }}
+                  onClick={() => { setLang(l); setIsOpen(false); }}
                   className={`site-navbar__mobile-language${lang === l ? ' is-active' : ''}`}
                 >
                   {l}

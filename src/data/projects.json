@@ -4,70 +4,146 @@
     "title": "AutoFit Performance",
     "category": "luxury",
     "client": "Garage Go Far",
-    "problem": "Pembeli part modifikasi sering salah beli karena tidak tahu apakah part cocok dengan tipe mobil, tahun, dan spek mesin mereka. Proses konsultasi manual via chat juga lambat dan bikin calon pembeli kabur.",
-    "solution": "Membangun showcase part aftermarket dengan preview 3D interaktif, pencocokan fitment real-time berdasarkan merk/model/tahun mesin, simulasi visual part terpasang di bodi mobil, serta kalkulator kompatibilitas dan estimasi performa sebelum checkout.",
-    "stack": ["React", "Three.js", "GSAP", "Tailwind"],
     "media": "/projects/autofit.png",
-    "video": "/projects/autofit.mp4"
+    "video": "/projects/autofit.mp4",
+    "stack": ["React", "Three.js", "GSAP", "Tailwind"],
+    "i18n": {
+      "id": {
+        "client": "Garage Go Far",
+        "problem": "Pembeli part modifikasi sering salah beli karena tidak tahu apakah part cocok dengan tipe mobil, tahun, dan spek mesin mereka. Proses konsultasi manual via chat juga lambat dan bikin calon pembeli kabur.",
+        "solution": "Membangun showcase part aftermarket dengan preview 3D interaktif, pencocokan fitment real-time berdasarkan merk/model/tahun mesin, simulasi visual part terpasang di bodi mobil, serta kalkulator kompatibilitas dan estimasi performa sebelum checkout."
+      },
+      "en": {
+        "client": "Garage Go Far",
+        "problem": "Car enthusiasts often buy the wrong aftermarket parts because they don't know if a part fits their car's make, model, year, and engine spec. Manual chat consultations are slow and drive buyers away.",
+        "solution": "Built an aftermarket parts showcase with interactive 3D preview, real-time fitment matching by make/model/year/engine, visual simulation of installed parts on the car body, plus a compatibility calculator and performance estimate before checkout."
+      }
+    }
   },
   {
     "id": 2,
     "title": "notefloww",
     "category": "academic",
     "client": "Platform produktivitas untuk pelajar dan mahasiswa",
-    "problem": "Catatan dan tugas masih tersebar di berbagai tempat sehingga sulit dikelola dan dipantau.",
-    "solution": "Aplikasi pencatatan dan pengelolaan tugas dalam satu tempat, dengan tampilan yang membantu pengguna tetap terorganisir.",
+    "media": "/projects/notefloww_pencatatan_tugas(website).png",
+    "video": null,
     "stack": ["Laravel", "JavaScript", "HTML & CSS", "MySQL"],
-    "media": "/projects/notefloww_pencatatan_tugas(website).png"
+    "i18n": {
+      "id": {
+        "client": "Platform produktivitas untuk pelajar dan mahasiswa",
+        "problem": "Catatan dan tugas masih tersebar di berbagai tempat sehingga sulit dikelola dan dipantau.",
+        "solution": "Aplikasi pencatatan dan pengelolaan tugas dalam satu tempat, dengan tampilan yang membantu pengguna tetap terorganisir."
+      },
+      "en": {
+        "client": "Productivity platform for students",
+        "problem": "Notes and assignments are scattered across multiple places, making them hard to manage and track.",
+        "solution": "A note-taking and task-management app in one place, with a UI that keeps users organized."
+      }
+    }
   },
   {
     "id": 3,
     "title": "VitaTrack",
     "category": "academic",
     "client": "Pengguna yang ingin memantau kebiasaan hidup sehat",
-    "problem": "Pengguna kesulitan mencatat aktivitas dan melihat konsistensi kebiasaan sehat dari waktu ke waktu.",
-    "solution": "Aplikasi untuk mencatat aktivitas harian dan memantau perkembangan kebiasaan sehat melalui satu dashboard.",
+    "media": "/projects/vitatrack(website).png",
+    "video": null,
     "stack": ["Laravel", "JavaScript", "HTML & CSS", "MySQL"],
-    "media": "/projects/vitatrack(website).png"
+    "i18n": {
+      "id": {
+        "client": "Pengguna yang ingin memantau kebiasaan hidup sehat",
+        "problem": "Pengguna kesulitan mencatat aktivitas dan melihat konsistensi kebiasaan sehat dari waktu ke waktu.",
+        "solution": "Aplikasi untuk mencatat aktivitas harian dan memantau perkembangan kebiasaan sehat melalui satu dashboard."
+      },
+      "en": {
+        "client": "Users who want to track healthy habits",
+        "problem": "Users struggle to log activities and see their healthy-habit consistency over time.",
+        "solution": "An app to log daily activities and track healthy-habit progress through a single dashboard."
+      }
+    }
   },
   {
     "id": 4,
     "title": "Peminjaman Barang",
     "category": "academic",
     "client": "Organisasi dengan inventaris barang bersama",
-    "problem": "Pencatatan peminjaman barang secara manual menyulitkan pemantauan ketersediaan dan pengembalian.",
-    "solution": "Aplikasi untuk mencatat transaksi peminjaman, status barang, dan jadwal pengembalian.",
+    "media": "/projects/peminjaman_barang(website).png",
+    "video": null,
     "stack": ["Laravel", "JavaScript", "HTML & CSS", "MySQL"],
-    "media": "/projects/peminjaman_barang(website).png"
+    "i18n": {
+      "id": {
+        "client": "Organisasi dengan inventaris barang bersama",
+        "problem": "Pencatatan peminjaman barang secara manual menyulitkan pemantauan ketersediaan dan pengembalian.",
+        "solution": "Aplikasi untuk mencatat transaksi peminjaman, status barang, dan jadwal pengembalian."
+      },
+      "en": {
+        "client": "Organizations with shared item inventory",
+        "problem": "Manual item-loan recording makes it hard to monitor availability and returns.",
+        "solution": "An app to record loan transactions, item status, and return schedules."
+      }
+    }
   },
   {
     "id": 5,
     "title": "Peminjaman Buku",
     "category": "academic",
     "client": "Perpustakaan atau komunitas literasi",
-    "problem": "Pengelolaan koleksi dan transaksi peminjaman buku membutuhkan pencatatan yang lebih teratur.",
-    "solution": "Aplikasi untuk mengelola data buku, peminjaman, dan pengembalian dalam satu sistem.",
+    "media": "/projects/peminjaman_buku(website).png",
+    "video": null,
     "stack": ["Laravel", "JavaScript", "HTML & CSS", "MySQL"],
-    "media": "/projects/peminjaman_buku(website).png"
+    "i18n": {
+      "id": {
+        "client": "Perpustakaan atau komunitas literasi",
+        "problem": "Pengelolaan koleksi dan transaksi peminjaman buku membutuhkan pencatatan yang lebih teratur.",
+        "solution": "Aplikasi untuk mengelola data buku, peminjaman, dan pengembalian dalam satu sistem."
+      },
+      "en": {
+        "client": "Library or literacy community",
+        "problem": "Managing book collections and loan transactions requires more structured record-keeping.",
+        "solution": "An app to manage book data, loans, and returns in one system."
+      }
+    }
   },
   {
     "id": 7,
     "title": "AKSI",
     "category": "umkm",
     "client": "Tim operasional internal",
-    "problem": "Informasi karyawan dan proses administrasi internal membutuhkan alur kerja yang lebih terorganisir.",
-    "solution": "Aplikasi karyawan internal dengan alur kerja dan otomatisasi yang terhubung ke layanan Microsoft 365.",
+    "media": "/projects/AKSI_aplikasi_karyawan_internal(Power Apps).png",
+    "video": null,
     "stack": ["PowerApps", "PowerAutomate", "SharePoint", "Microsoft 365"],
-    "media": "/projects/AKSI_aplikasi_karyawan_internal(Power Apps).png"
+    "i18n": {
+      "id": {
+        "client": "Tim operasional internal",
+        "problem": "Informasi karyawan dan proses administrasi internal membutuhkan alur kerja yang lebih terorganisir.",
+        "solution": "Aplikasi karyawan internal dengan alur kerja dan otomatisasi yang terhubung ke layanan Microsoft 365."
+      },
+      "en": {
+        "client": "Internal operations team",
+        "problem": "Employee information and internal admin processes need a more organized workflow.",
+        "solution": "An internal employee app with workflows and automation connected to Microsoft 365 services."
+      }
+    }
   },
   {
     "id": 6,
     "title": "mrdevshop",
     "category": "umkm",
     "client": "Toko online",
-    "problem": "Informasi produk dan proses pemesanan belum terpusat dalam satu kanal online.",
-    "solution": "Website toko online untuk menampilkan katalog produk dan memudahkan pelanggan melakukan pemesanan.",
+    "media": "/projects/image.png",
+    "video": null,
     "stack": ["Laravel", "JavaScript", "HTML & CSS", "MySQL"],
-    "media": "/projects/image.png"
+    "i18n": {
+      "id": {
+        "client": "Toko online",
+        "problem": "Informasi produk dan proses pemesanan belum terpusat dalam satu kanal online.",
+        "solution": "Website toko online untuk menampilkan katalog produk dan memudahkan pelanggan melakukan pemesanan."
+      },
+      "en": {
+        "client": "Online store",
+        "problem": "Product information and ordering process are not centralized in one online channel.",
+        "solution": "An online store website to display product catalogs and make ordering easier for customers."
+      }
+    }
   }
 ]
