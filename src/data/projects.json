@@ -7,7 +7,7 @@
     "problem": "Membutuhkan showcase premium untuk paket travel mewah dengan pengalaman visual yang belum pernah ada di pasar.",
     "solution": "Membangun website scroll-driven 3D dengan depth parallax, animasi WebGL, dan preview destinasi interaktif.",
     "stack": ["React", "Three.js", "GSAP", "Tailwind"],
-    "media": "/projects/pergijauh.jpg",
+    "media": "/projects/pergijauh.png",
     "video": "/projects/pergijauh.mp4"
   },
   {

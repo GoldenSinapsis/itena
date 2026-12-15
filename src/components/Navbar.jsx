@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react';
 import { motion } from 'motion/react';
 import { Menu, X } from 'lucide-react';
 import { scrollEvents } from '../hooks/useLenis';
+import logo from '../assets/logo.png';
 
 export default function Navbar({ t, lang, setLang }) {
   const [isOpen, setIsOpen] = useState(false);
@@ -22,15 +23,13 @@ export default function Navbar({ t, lang, setLang }) {
     <header className="fixed top-0 left-0 right-0 z-50 bg-surface/90 backdrop-blur-md">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-20">
-          <a href="#" className="flex items-center gap-3">
-            <img
-              src="/assets/logo.png"
-              alt="itena."
-              className="h-9 w-9 object-contain"
-              onError={(e) => { e.target.style.display = 'none'; }}
-            />
-            <span className="text-2xl font-bold tracking-tight text-on-surface">itena.</span>
-          </a>
+        <a href="#" className="flex items-center">
+        <img
+            src={logo}
+            alt="itena."
+            className="h-12 w-auto object-contain rounded-xl"
+        />
+        </a>
 
           <nav className="hidden md:flex items-center gap-1">
             {navItems.map((item) => (
