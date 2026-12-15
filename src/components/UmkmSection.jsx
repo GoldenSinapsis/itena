@@ -30,75 +30,76 @@ export default function UmkmSection({ t }) {
   };
 
   return (
-    <section id="umkm" className="py-24 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
-      <div className="mb-16 max-w-3xl">
-        <h2 className="text-4xl sm:text-5xl font-bold tracking-tight leading-[1.1] text-on-surface mb-4">
+    <section id="umkm" className="scroll-mt-28 py-14 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto lg:mt-[50px]">
+      <div className="mb-8 max-w-3xl">
+        <h2 className="text-2xl sm:text-3xl font-bold tracking-tight leading-[1.1] text-on-surface mb-3">
           {t.umkm.title}
         </h2>
-        <p className="text-lg text-on-surface-variant leading-relaxed">{t.umkm.subtitle}</p>
+        <p className="text-sm sm:text-base text-on-surface-variant leading-relaxed">{t.umkm.subtitle}</p>
       </div>
 
-      <div className="grid lg:grid-cols-5 gap-8">
-        <div className="lg:col-span-2 space-y-3">
+      <div className="grid lg:grid-cols-5 gap-4">
+        <div className="lg:col-span-2 space-y-2">
           {t.umkm.packages.map((pkg) => {
             const Icon = iconMap[pkg.id] || Zap;
             const isActive = activePreview === pkg.id;
             return (
-              <motion.button
+              <button
                 key={pkg.id}
                 onClick={() => handleSelect(pkg.id)}
-                className={`w-full text-left p-5 rounded-m3-xl transition-colors duration-300 ${
-                  isActive ? 'bg-primary-container text-on-primary-container' : 'bg-surface-container-low hover:bg-surface-container'
+                aria-pressed={isActive}
+                className={`w-full cursor-pointer text-left p-3 rounded-m3-lg border transition-colors duration-150 ease-out focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#c99a5c] ${
+                  isActive
+                    ? 'bg-[#fffaf3] border-[#ead6b8]'
+                    : 'bg-white border-outline-variant/40 hover:border-[#dfd0bc] hover:bg-[#fffdfb]'
                 }`}
-                whileTap={{ scale: 0.98 }}
-                transition={{ type: 'spring', stiffness: 420, damping: 32 }}
               >
-                <div className="flex items-start gap-4">
-                  <div className={`w-10 h-10 rounded-m3-lg flex items-center justify-center shrink-0 ${
-                    isActive ? 'bg-on-primary-container/10' : 'bg-primary/10 text-primary'
+                <div className="flex items-start gap-2.5">
+                  <div className={`w-8 h-8 rounded-m3-md flex items-center justify-center shrink-0 ${
+                    isActive ? 'bg-[#fbf2e5] text-[#9b6b32]' : 'bg-[#f8f5f1] text-on-surface-variant'
                   }`}>
-                    <Icon size={20} />
+                    <Icon size={16} />
                   </div>
                   <div className="flex-1">
-                    <h3 className="font-bold mb-1">{pkg.title}</h3>
-                    <p className={`text-sm leading-relaxed ${isActive ? 'opacity-80' : 'text-on-surface-variant'}`}>
+                    <h3 className="text-sm font-semibold mb-1 text-on-surface">{pkg.title}</h3>
+                    <p className="text-[13px] leading-5 text-on-surface-variant">
                       {pkg.desc}
                     </p>
                   </div>
                 </div>
-              </motion.button>
+              </button>
             );
           })}
         </div>
 
         <motion.div
           layout
-          className="lg:col-span-3 bg-surface-container-low rounded-m3-xl p-8 sm:p-10 flex flex-col"
+          className="lg:col-span-3 lg:self-start bg-white border border-outline-variant/40 rounded-m3-xl p-5 sm:p-6 flex flex-col"
           transition={{ type: 'spring', stiffness: 420, damping: 32 }}
         >
-          <div className="mb-6">
-            <p className="text-sm font-semibold text-primary uppercase tracking-wider mb-2">
+          <div className="mb-4">
+            <p className="text-xs font-semibold text-[#a9793e] uppercase tracking-wider mb-2">
               {t.umkm.label}
             </p>
-            <h3 className="text-2xl font-bold text-on-surface mb-2">{activePkg.title}</h3>
-            <p className="text-on-surface-variant leading-relaxed">{activePkg.desc}</p>
+            <h3 className="text-lg font-bold text-on-surface mb-2">{activePkg.title}</h3>
+            <p className="text-sm text-on-surface-variant leading-relaxed">{activePkg.desc}</p>
           </div>
 
-          <ul className="space-y-3 mb-8 flex-1">
+          <ul className="space-y-2 mb-5">
             {activePkg.features.map((f, i) => (
               <li key={i} className="flex items-center gap-3 text-sm text-on-surface">
-                <span className="w-6 h-6 rounded-full bg-tertiary-container text-on-tertiary-container flex items-center justify-center shrink-0">
-                  <Check size={14} />
+                <span className="w-5 h-5 rounded-full bg-[#fbf2e5] text-[#a9793e] flex items-center justify-center shrink-0">
+                  <Check size={12} />
                 </span>
                 {f}
               </li>
             ))}
           </ul>
 
-          <div className="flex items-center justify-between pt-6 border-t border-outline-variant/40">
-            <span className="text-lg font-semibold text-on-surface">{activePkg.price}</span>
-            <button onClick={handleOrder} className="m3-btn-primary">
-              {t.umkm.orderBtn} <ArrowRight size={18} className="ml-2" />
+          <div className="flex items-center justify-between gap-4 pt-4 border-t border-outline-variant/40">
+            <span className="text-sm font-semibold text-on-surface">{activePkg.price}</span>
+            <button onClick={handleOrder} className="inline-flex items-center justify-center px-3.5 py-2 rounded-m3-full bg-[#fbf2e5] text-[#795624] text-xs font-semibold transition-colors hover:bg-[#f6e8d2]">
+              {t.umkm.orderBtn} <ArrowRight size={14} className="ml-2" />
             </button>
           </div>
         </motion.div>
