@@ -2,14 +2,23 @@ import { useEffect, useRef, useState } from 'react';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { motion, useMotionValue, useSpring, useTransform } from 'motion/react';
-import { ArrowUpRight, Box, Layers } from 'lucide-react';
+import { ArrowUpRight, Wrench, Car, Layers } from 'lucide-react';
 
 gsap.registerPlugin(ScrollTrigger);
 
 const scenes = [
-  { id: 'scene1', label: 'Depth Parallax', image: '/projects/pergijauh.jpg', fallback: 'https://placehold.co/800x600/21005D/EADDFF?text=PergiJauh+Luxury' },
-  { id: 'scene2', label: 'Storytelling', image: '/projects/pergijauh-2.jpg', fallback: 'https://placehold.co/800x600/2D1600/FFDDB3?text=Scroll+Story' },
-  { id: 'scene3', label: 'Immersive', image: '/projects/pergijauh-3.jpg', fallback: 'https://placehold.co/800x600/1D192B/E8DEF8?text=Immersive' },
+  {
+    id: 'scene1',
+    label: 'Body Kit Fitment',
+    image: '/projects/autofit-bodykit.jpg',
+    fallback: 'https://placehold.co/800x600/21005D/EADDFF?text=Body+Kit+Fitment',
+  },
+  {
+    id: 'scene2',
+    label: 'Wheel & Stance Preview',
+    image: '/projects/autofit-wheels.jpg',
+    fallback: 'https://placehold.co/800x600/2D1600/FFDDB3?text=Wheel+%26+Stance',
+  },
 ];
 
 export default function Luxury3dSection({ t }) {
@@ -75,14 +84,17 @@ export default function Luxury3dSection({ t }) {
           <div className="relative z-10 grid lg:grid-cols-2 gap-8 p-8 sm:p-12 lg:p-16">
             <div className="flex flex-col justify-center">
               <div className="inline-flex items-center gap-2 text-tertiary mb-6">
-                <Box size={18} />
-                <span className="text-sm font-semibold uppercase tracking-wider">{t.luxury.label}</span>
+                <Car size={18} />
+                <span className="text-sm font-semibold uppercase tracking-wider">
+                  Part Fitment Showcase
+                </span>
               </div>
               <h3 className="text-3xl sm:text-4xl font-bold text-surface mb-4 leading-tight">
-                Interactive Stage
+                Lihat Part Terpasang Sebelum Beli
               </h3>
               <p className="text-surface/70 leading-relaxed mb-8 max-w-md">
-                Gerakkan kursor di atas stage untuk merasakan depth parallax halus. Ganti scene untuk melihat variasi storytelling.
+                Gerakkan kursor di atas stage untuk melihat detail part dari berbagai sudut.
+                Pilih kategori untuk mengecek kecocokan part dengan tipe dan tahun mobil Anda.
               </p>
 
               <div className="flex flex-wrap gap-2 mb-8">
@@ -101,9 +113,17 @@ export default function Luxury3dSection({ t }) {
                 ))}
               </div>
 
-              <a href="#order" className="inline-flex items-center gap-2 bg-tertiary text-on-tertiary px-8 py-4 rounded-m3-full font-semibold hover:bg-tertiary/90 transition-colors w-fit">
-                {t.luxury.cta} <ArrowUpRight size={20} />
-              </a>
+              <div className="flex flex-wrap items-center gap-3">
+                <a
+                  href="#order"
+                  className="inline-flex items-center gap-2 bg-tertiary text-on-tertiary px-8 py-4 rounded-m3-full font-semibold hover:bg-tertiary/90 transition-colors w-fit"
+                >
+                  {t.luxury.cta} <ArrowUpRight size={20} />
+                </a>
+                <span className="inline-flex items-center gap-1.5 text-xs text-surface/60">
+                  <Wrench size={14} /> Fitment real-time by merk, model & tahun
+                </span>
+              </div>
             </div>
 
             <motion.div
@@ -117,7 +137,9 @@ export default function Luxury3dSection({ t }) {
                 src={scene.image}
                 alt={scene.label}
                 className="w-full h-full object-cover"
-                onError={(e) => { e.target.src = scene.fallback; }}
+                onError={(e) => {
+                  if (e.target.src !== scene.fallback) e.target.src = scene.fallback;
+                }}
               />
               <div className="absolute inset-0 bg-gradient-to-t from-on-surface/60 to-transparent" />
               <div className="absolute bottom-4 left-4 flex items-center gap-2 text-surface">

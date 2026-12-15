@@ -1,7 +1,7 @@
 {
   "nav": {
     "umkm": "Solusi UMKM",
-    "luxury": "Web 3D & Luxury",
+    "luxury": "3D Configurator",
     "academic": "Jasa Akademik",
     "portfolio": "Portofolio",
     "order": "Cara Pesan"
@@ -51,10 +51,10 @@
     "orderBtn": "Pesan Paket Ini"
   },
   "luxury": {
-    "label": "Web 3D & Luxury",
-    "title": "Pengalaman Imersif untuk Brand Premium.",
-    "subtitle": "Scroll-driven storytelling, depth parallax, dan preview interaktif untuk flagship showcase Anda.",
-    "cta": "Diskusikan Proyek"
+    "label": "3D Car Configurator",
+    "title": "Lihat Part Terpasang Sebelum Beli.",
+    "subtitle": "Preview 3D interaktif, pencocokan fitment real-time berdasarkan merk, model, dan tahun. Pastikan part cocok sebelum checkout.",
+    "cta": "Cek Kecocokan Part"
   },
   "academic": {
     "label": "Jasa Akademik",
@@ -70,7 +70,7 @@
     "filters": {
       "all": "Semua",
       "umkm": "UMKM & Sistem",
-      "luxury": "Web 3D & Luxury",
+      "luxury": "3D Configurator",
       "academic": "Tugas Kuliah"
     },
     "viewCase": "Lihat Studi Kasus"
@@ -82,7 +82,7 @@
     "form": {
       "name": "Nama Anda",
       "serviceType": "Jenis Layanan",
-      "services": ["UMKM & Sistem", "Web 3D & Luxury", "Tugas Kuliah"],
+      "services": ["UMKM & Sistem", "3D Configurator", "Tugas Kuliah"],
       "budget": "Estimasi Budget",
       "deadline": "Target Selesai",
       "features": "Fitur Tambahan",
