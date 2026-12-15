@@ -7,6 +7,8 @@
     "order": "How to Order"
   },
   "hero": {
+    "eyebrow": "Independent digital studio",
+    "projectsLabel": "Featured projects",
     "title": "A Grounded Digital Studio.",
     "subtitle": "We craft functional websites, automation systems, and immersive 3D experiences that directly elevate your business. No buzzwords, just real results.",
     "cta": "Free Consultation",
