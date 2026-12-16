@@ -145,5 +145,26 @@
         "solution": "An online store website to display product catalogs and make ordering easier for customers."
       }
     }
+  },
+  {
+    "id": 8,
+    "title": "Kedai Kopi & Es Teh",
+    "category": "umkm",
+    "client": "Tuko Coffee",
+    "media": "/projects/tuko.png",
+    "video": "/projects/tuko.mp4",
+    "stack": ["Laravel", "JavaScript", "HTML & CSS", "MySQL", "QR Code"],
+    "i18n": {
+      "id": {
+        "client": "Tuko Coffee",
+        "problem": "Pelanggan kedai harus mengantri di kasir untuk memesan, sementara stok bahan dan pencatatan keuangan masih manual sehingga rawan selisih antara stok fisik, penjualan, dan pemasukan.",
+        "solution": "Membangun web pemesanan mandiri berbasis scan QR per meja: pelanggan scan QR di meja, langsung memesan tanpa antri, pesanan otomatis masuk ke dashboard staff. Dilengkapi mode admin/staff untuk mengecek pesanan, memantau keuangan, dan mencocokkan stok dengan transaksi pembelian secara otomatis sehingga tidak ada pengurangan stok yang tidak jelas."
+      },
+      "en": {
+        "client": "Tuko Coffee",
+        "problem": "Customers had to queue at the cashier to order, while ingredient stock and financial records were still manual — making discrepancies between physical stock, sales, and income hard to avoid.",
+        "solution": "Built a self-ordering web app based on per-table QR scanning: customers scan the QR at their table, order directly without queuing, and orders flow automatically to the staff dashboard. Includes an admin/staff mode to check orders, monitor finances, and reconcile stock against purchase transactions automatically — eliminating unclear stock deductions."
+      }
+    }
   }
 ]
