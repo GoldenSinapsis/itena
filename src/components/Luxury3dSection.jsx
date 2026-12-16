@@ -66,13 +66,13 @@ export default function Luxury3dSection({ t }) {
   const scene = scenes[activeScene];
 
   return (
-    <section id="luxury" ref={sectionRef} className="py-24 px-4 sm:px-6 lg:px-8">
-      <div className="max-w-7xl mx-auto">
-        <div className="mb-12 max-w-3xl">
-          <h2 className="text-4xl sm:text-5xl font-bold tracking-tight leading-[1.1] text-on-surface mb-4">
+    <section id="luxury" ref={sectionRef} className="py-10 px-4 sm:px-6 lg:px-8">
+      <div className="max-w-6xl mx-auto">
+        <div className="mb-6 max-w-3xl">
+          <h2 className="text-xl sm:text-2xl font-bold tracking-tight leading-[1.1] text-on-surface mb-2">
             {t.luxury.title}
           </h2>
-          <p className="text-lg text-on-surface-variant leading-relaxed">{t.luxury.subtitle}</p>
+          <p className="text-xs sm:text-sm text-on-surface-variant leading-relaxed">{t.luxury.subtitle}</p>
         </div>
 
         <div className="relative bg-on-surface rounded-m3-xl overflow-hidden">
@@ -81,28 +81,28 @@ export default function Luxury3dSection({ t }) {
             <div className="absolute bottom-10 right-10 w-96 h-96 rounded-full bg-primary blur-[120px]" />
           </div>
 
-          <div className="relative z-10 grid lg:grid-cols-2 gap-8 p-8 sm:p-12 lg:p-16">
+          <div className="relative z-10 grid lg:grid-cols-2 gap-5 p-4 sm:p-5 lg:p-6">
             <div className="flex flex-col justify-center">
-              <div className="inline-flex items-center gap-2 text-tertiary mb-6">
-                <Car size={18} />
-                <span className="text-sm font-semibold uppercase tracking-wider">
+              <div className="inline-flex items-center gap-2 text-tertiary mb-3">
+                <Car size={14} />
+                <span className="text-xs font-semibold uppercase tracking-wider">
                   Part Fitment Showcase
                 </span>
               </div>
-              <h3 className="text-3xl sm:text-4xl font-bold text-surface mb-4 leading-tight">
+              <h3 className="text-xl sm:text-2xl font-bold text-surface mb-2 leading-tight">
                 Lihat Part Terpasang Sebelum Beli
               </h3>
-              <p className="text-surface/70 leading-relaxed mb-8 max-w-md">
+              <p className="text-xs sm:text-sm text-surface/70 leading-relaxed mb-4 max-w-md">
                 Gerakkan kursor di atas stage untuk melihat detail part dari berbagai sudut.
                 Pilih kategori untuk mengecek kecocokan part dengan tipe dan tahun mobil Anda.
               </p>
 
-              <div className="flex flex-wrap gap-2 mb-8">
+              <div className="flex flex-wrap gap-2 mb-4">
                 {scenes.map((s, i) => (
                   <button
                     key={s.id}
                     onClick={() => setActiveScene(i)}
-                    className={`px-4 py-2 rounded-m3-full text-sm font-medium transition-colors ${
+                    className={`px-2.5 py-1 rounded-m3-full text-[11px] font-medium transition-colors ${
                       activeScene === i
                         ? 'bg-tertiary text-on-tertiary'
                         : 'bg-surface/10 text-surface/70 hover:bg-surface/20'
@@ -116,9 +116,9 @@ export default function Luxury3dSection({ t }) {
               <div className="flex flex-wrap items-center gap-3">
                 <a
                   href="#order"
-                  className="inline-flex items-center gap-2 bg-tertiary text-on-tertiary px-8 py-4 rounded-m3-full font-semibold hover:bg-tertiary/90 transition-colors w-fit"
+                  className="inline-flex items-center gap-2 bg-tertiary text-on-tertiary px-3 py-2 rounded-m3-full text-xs font-semibold hover:bg-tertiary/90 transition-colors w-fit"
                 >
-                  {t.luxury.cta} <ArrowUpRight size={20} />
+                  {t.luxury.cta} <ArrowUpRight size={14} />
                 </a>
                 <span className="inline-flex items-center gap-1.5 text-xs text-surface/60">
                   <Wrench size={14} /> Fitment real-time by merk, model & tahun
@@ -130,7 +130,7 @@ export default function Luxury3dSection({ t }) {
               onPointerMove={handlePointer}
               onPointerLeave={handleReset}
               style={{ rotateX, rotateY, transformPerspective: 1000 }}
-              className="relative aspect-[4/3] rounded-m3-xl overflow-hidden bg-surface-container-highest"
+              className="relative aspect-[16/9] rounded-m3-xl overflow-hidden bg-surface-container-highest"
             >
               <img
                 key={scene.id}
