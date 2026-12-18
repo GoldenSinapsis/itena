@@ -35,7 +35,7 @@ export default function Navbar({ t, lang, setLang }) {
       setIsScrolling(true);
       setIsMoreOpen(false);
       window.clearTimeout(scrollStopTimeout);
-      scrollStopTimeout = window.setTimeout(() => setIsScrolling(false), 180);
+      scrollStopTimeout = window.setTimeout(() => setIsScrolling(false), 220);
     };
 
     window.addEventListener('scroll', handleScroll, { passive: true });
@@ -84,7 +84,7 @@ export default function Navbar({ t, lang, setLang }) {
           <div className="site-navbar__mobile-links">
             {navItems.map(({ key, href, Icon }) => (
               <a key={key} href={href} className="site-navbar__mobile-link" aria-label={t.nav[key]}>
-                <Icon size={18} aria-hidden="true" />
+                <Icon size={16} aria-hidden="true" />
                 <span>{t.nav.mobile[key]}</span>
               </a>
             ))}
@@ -97,7 +97,7 @@ export default function Navbar({ t, lang, setLang }) {
             aria-expanded={isMoreOpen}
             onClick={() => setIsMoreOpen((open) => !open)}
           >
-            <Ellipsis size={20} aria-hidden="true" />
+            <Ellipsis size={18} aria-hidden="true" />
             <span>{t.nav.mobile.more}</span>
           </button>
           {isMoreOpen && (

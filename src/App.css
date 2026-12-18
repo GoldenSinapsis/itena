@@ -642,7 +642,9 @@
     width: calc(100% - 28px);
     top: auto;
     bottom: max(12px, env(safe-area-inset-bottom));
-    transition: transform 200ms ease, opacity 200ms ease;
+    transition:
+      transform 380ms cubic-bezier(0.22, 1, 0.36, 1),
+      opacity 280ms ease;
   }
 
   .site-header--scrolling {
@@ -652,8 +654,6 @@
   }
 
   .site-navbar {
-    width: fit-content;
-    margin-inline: auto;
     display: block;
     padding: 7px;
     border: 1px solid rgba(255, 255, 255, 0.72);
@@ -671,31 +671,31 @@
 
   .site-navbar__mobile-nav {
     position: relative;
-    display: flex;
+    display: grid;
+    width: 100%;
+    max-width: 520px;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
     align-items: center;
+    margin-inline: auto;
   }
 
   .site-navbar__mobile-links {
-    display: flex;
-    flex: 0 0 auto;
-    align-items: center;
-    gap: 2px;
+    display: contents;
   }
 
   .site-navbar__mobile-link {
     display: inline-flex;
-    width: 56px;
-    min-width: 56px;
+    width: auto;
+    min-width: 0;
     min-height: 52px;
-    flex: 0 0 56px;
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    gap: 4px;
+    gap: 3px;
     padding: 4px 2px;
     border-radius: 13px;
     color: #554c62;
-    font-size: 9px;
+    font-size: 8px;
     font-weight: 600;
     text-decoration: none;
     white-space: nowrap;
@@ -713,14 +713,13 @@
   }
 
   .site-navbar__mobile-more {
-    width: 56px;
-    min-width: 56px;
+    width: auto;
+    min-width: 0;
     min-height: 52px;
-    flex: 0 0 56px;
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    gap: 4px;
+    gap: 3px;
     padding: 4px 2px;
     border: 0;
     border-radius: 13px;
@@ -728,7 +727,7 @@
     color: #554c62;
     cursor: pointer;
     font: inherit;
-    font-size: 9px;
+    font-size: 8px;
     font-weight: 600;
   }
 
@@ -751,6 +750,10 @@
   }
 
   @media (max-width: 520px) {
+    .site-navbar__mobile-nav {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
     .site-navbar__mobile-links .site-navbar__mobile-link:nth-child(n + 4) {
       display: none;
     }
