@@ -1,11 +1,22 @@
 {
   "nav": {
+    "ariaLabel": "Navigasi utama",
+    "languageLabel": "Bahasa",
     "umkm": "Solusi UMKM",
     "luxury": "3D Configurator",
     "academic": "Jasa Akademik",
     "portfolio": "Portofolio",
     "developer": "Tim Developer",
-    "order": "Cara Pesan"
+    "order": "Cara Pesan",
+    "mobile": {
+      "umkm": "UMKM",
+      "luxury": "3D",
+      "academic": "Akademik",
+      "portfolio": "Karya",
+      "developer": "Tim",
+      "order": "Pesan",
+      "more": "Lainnya"
+    }
   },
   "hero": {
     "eyebrow": "Studio digital independen",

@@ -1,11 +1,22 @@
 {
   "nav": {
+    "ariaLabel": "Main navigation",
+    "languageLabel": "Language",
     "umkm": "UMKM Solutions",
     "luxury": "3D Configurator",
     "academic": "Academic Support",
     "portfolio": "Portfolio",
     "developer": "The Developers",
-    "order": "How to Order"
+    "order": "How to Order",
+    "mobile": {
+      "umkm": "UMKM",
+      "luxury": "3D",
+      "academic": "Academic",
+      "portfolio": "Work",
+      "developer": "Team",
+      "order": "Order",
+      "more": "More"
+    }
   },
   "hero": {
     "eyebrow": "Independent digital studio",

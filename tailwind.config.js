@@ -8,12 +8,12 @@ export default {
     extend: {
       colors: {
         // ===== Base brand =====
-        // Putih : #FAF8F5
+        // Putih : #F9F9F9
         // Oren  : #E3A857
         // Ungu  : #493474
 
-        // Surface (putih hangat)
-        surface: "#FAF8F5",
+        // Surface (putih netral)
+        surface: "#F9F9F9",
         "surface-dim": "#EDE6DF",
         "surface-container-lowest": "#FFFFFF",
         "surface-container-low": "#F5F1EC",

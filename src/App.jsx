@@ -24,7 +24,7 @@ export default function App() {
 
   return (
     <AppProvider>
-      <div className="min-h-screen">
+      <div className="min-h-screen ">
         <Navbar t={t} lang={lang} setLang={setLang} />
         <main>
           <Hero t={t} />

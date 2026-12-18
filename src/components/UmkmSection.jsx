@@ -11,21 +11,25 @@ const iconMap = {
   finance: Wallet,
 };
 
-export default function UmkmSection({ t }) {
-  const { selectedPackage, setSelectedPackage } = useApp();
-  const [activePreview, setActivePreview] = useState(t.umkm.packages[0].id);
+const packageOrder = ['automation', 'landing', 'resto', 'finance'];
 
-  const activePkg = t.umkm.packages.find((p) => p.id === activePreview) || t.umkm.packages[0];
+export default function UmkmSection({ t }) {
+  const { setSelectedPackage } = useApp();
+  const [activePreview, setActivePreview] = useState('automation');
+  const packages = [...t.umkm.packages].sort(
+    (a, b) => packageOrder.indexOf(a.id) - packageOrder.indexOf(b.id)
+  );
+
+  const activePkg = packages.find((p) => p.id === activePreview) || packages[0];
 
   const handleSelect = (id) => {
     setActivePreview(id);
-    setSelectedPackage(t.umkm.packages.find((p) => p.id === id));
+    setSelectedPackage(packages.find((p) => p.id === id));
     scrollEvents.dispatchEvent(new Event('refresh'));
   };
 
   const handleOrder = () => {
-    const pkg = t.umkm.packages.find((p) => p.id === activePreview);
-    const message = `Halo itena., saya tertarik dengan paket *${pkg.title}* (${pkg.price}). Mohon info lebih lanjut.`;
+    const message = `Halo itena., saya tertarik dengan paket *${activePkg.title}* (${activePkg.price}). Mohon info lebih lanjut.`;
     window.open(`https://wa.me/6281234567890?text=${encodeURIComponent(message)}`, '_blank');
   };
 
@@ -38,43 +42,38 @@ export default function UmkmSection({ t }) {
         <p className="text-sm sm:text-base text-on-surface-variant leading-relaxed">{t.umkm.subtitle}</p>
       </div>
 
-      <div className="grid lg:grid-cols-5 gap-4">
-        <div className="lg:col-span-2 space-y-2">
-          {t.umkm.packages.map((pkg) => {
-            const Icon = iconMap[pkg.id] || Zap;
-            const isActive = activePreview === pkg.id;
-            return (
-              <button
-                key={pkg.id}
-                onClick={() => handleSelect(pkg.id)}
-                aria-pressed={isActive}
-                className={`w-full cursor-pointer text-left p-3 rounded-m3-lg border transition-colors duration-150 ease-out focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#c99a5c] ${
-                  isActive
-                    ? 'bg-[#fffaf3] border-[#ead6b8]'
-                    : 'bg-white border-outline-variant/40 hover:border-[#dfd0bc] hover:bg-[#fffdfb]'
-                }`}
-              >
-                <div className="flex items-start gap-2.5">
-                  <div className={`w-8 h-8 rounded-m3-md flex items-center justify-center shrink-0 ${
-                    isActive ? 'bg-[#fbf2e5] text-[#9b6b32]' : 'bg-[#f8f5f1] text-on-surface-variant'
-                  }`}>
-                    <Icon size={16} />
-                  </div>
-                  <div className="flex-1">
-                    <h3 className="text-sm font-semibold mb-1 text-on-surface">{pkg.title}</h3>
-                    <p className="text-[13px] leading-5 text-on-surface-variant">
-                      {pkg.desc}
-                    </p>
-                  </div>
-                </div>
-              </button>
-            );
-          })}
+      <div>
+        <div className="-my-1 mb-3 py-1 sm:overflow-x-auto">
+          <div
+            role="group"
+            aria-label="Pilih paket"
+            className="flex w-full flex-col items-stretch gap-1 rounded-2xl border border-[#e9e3da] bg-[#f5f2ed] p-1.5 sm:w-max sm:min-w-full sm:flex-row sm:items-center sm:rounded-full"
+          >
+            {packages.map((pkg) => {
+              const Icon = iconMap[pkg.id] || Zap;
+              const isActive = activePreview === pkg.id;
+              return (
+                <button
+                  key={pkg.id}
+                  onClick={() => handleSelect(pkg.id)}
+                  aria-pressed={isActive}
+                  className={`inline-flex w-full cursor-pointer items-center gap-2 rounded-xl border px-4 py-2.5 text-left text-sm font-medium transition-all duration-200 ease-out focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#c99a5c] sm:w-auto sm:shrink-0 sm:whitespace-nowrap sm:rounded-full ${
+                    isActive
+                      ? 'border-[#e8dfd2] bg-white text-on-surface shadow-sm'
+                      : 'border-transparent bg-transparent text-on-surface-variant hover:bg-white/70'
+                  }`}
+                >
+                  <Icon size={15} className={isActive ? 'text-[#9b6b32]' : ''} />
+                  <span>{pkg.title}</span>
+                </button>
+              );
+            })}
+          </div>
         </div>
 
         <motion.div
           layout
-          className="lg:col-span-3 lg:self-start bg-white border border-outline-variant/40 rounded-m3-xl p-5 sm:p-6 flex flex-col"
+          className="bg-white border border-outline-variant/40 rounded-m3-xl p-5 sm:p-6 flex flex-col"
           transition={{ type: 'spring', stiffness: 420, damping: 32 }}
         >
           <div className="mb-4">
