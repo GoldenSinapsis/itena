@@ -674,7 +674,6 @@
     display: grid;
     width: 100%;
     max-width: 520px;
-    grid-template-columns: repeat(6, minmax(0, 1fr));
     align-items: center;
     margin-inline: auto;
   }
@@ -707,12 +706,8 @@
     color: #493474;
   }
 
-  .site-navbar__mobile-more,
-  .site-navbar__mobile-overflow {
-    display: none;
-  }
-
   .site-navbar__mobile-more {
+    display: inline-flex;
     width: auto;
     min-width: 0;
     min-height: 52px;
@@ -749,34 +744,20 @@
     color: #493474;
   }
 
-  @media (max-width: 520px) {
-    .site-navbar__mobile-nav {
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-    }
-
-    .site-navbar__mobile-links .site-navbar__mobile-link:nth-child(n + 4) {
-      display: none;
-    }
-
-    .site-navbar__mobile-more {
-      display: inline-flex;
-    }
-
-    .site-navbar__mobile-overflow {
-      position: absolute;
-      right: 0;
-      bottom: calc(100% + 10px);
-      display: grid;
-      width: min(220px, calc(100vw - 40px));
-      gap: 2px;
-      padding: 7px;
-      border: 1px solid rgba(255, 255, 255, 0.72);
-      border-radius: 18px;
-      background: rgba(253, 248, 245, 0.97);
-      box-shadow: 0 10px 34px rgba(49, 37, 78, 0.16);
-      backdrop-filter: blur(20px);
-      -webkit-backdrop-filter: blur(20px);
-    }
+  .site-navbar__mobile-overflow {
+    position: absolute;
+    right: 0;
+    bottom: calc(100% + 10px);
+    display: grid;
+    width: min(220px, calc(100vw - 40px));
+    gap: 2px;
+    padding: 7px;
+    border: 1px solid rgba(255, 255, 255, 0.72);
+    border-radius: 18px;
+    background: rgba(253, 248, 245, 0.97);
+    box-shadow: 0 10px 34px rgba(49, 37, 78, 0.16);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
   }
 
 }

@@ -7,14 +7,14 @@
     "academic": "Jasa Akademik",
     "portfolio": "Portofolio",
     "developer": "Tim Developer",
-    "order": "Cara Pesan",
+    "order": "Order",
     "mobile": {
       "umkm": "UMKM",
       "luxury": "3D",
       "academic": "Akademik",
       "portfolio": "Karya",
       "developer": "Tim",
-      "order": "Pesan",
+      "order": "Order",
       "more": "Lainnya"
     }
   },

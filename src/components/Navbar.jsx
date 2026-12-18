@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { motion } from 'motion/react';
 import {
   Code2,
@@ -20,13 +20,46 @@ const navItems = [
   { key: 'order', href: '#order', Icon: ShoppingBag },
 ];
 
+const mobileNavItems = navItems.filter((item) => item.key !== 'developer');
+const developerNavItems = navItems.filter((item) => item.key === 'developer');
+
 export default function Navbar({ t, lang, setLang }) {
   const [isMoreOpen, setIsMoreOpen] = useState(false);
   const [isScrolling, setIsScrolling] = useState(false);
+  const [visibleMobileCount, setVisibleMobileCount] = useState(mobileNavItems.length);
+  const mobileNavRef = useRef(null);
+
+  const visibleMobileItems = visibleMobileCount < mobileNavItems.length
+    ? [
+        ...mobileNavItems.slice(0, visibleMobileCount - 1),
+        mobileNavItems[mobileNavItems.length - 1],
+      ]
+    : mobileNavItems;
+  const visibleMobileKeys = new Set(visibleMobileItems.map((item) => item.key));
+  const mobileOverflowItems = [
+    ...mobileNavItems.filter((item) => !visibleMobileKeys.has(item.key)),
+    ...developerNavItems,
+  ];
 
   useEffect(() => {
     scrollEvents.dispatchEvent(new Event('refresh'));
   }, [lang]);
+
+  useLayoutEffect(() => {
+    const mobileNav = mobileNavRef.current;
+    if (!mobileNav) return undefined;
+
+    const updateVisibleCount = () => {
+      const availableSlots = Math.max(2, Math.floor((mobileNav.clientWidth + 2) / 66));
+      setVisibleMobileCount(Math.min(mobileNavItems.length, availableSlots - 1));
+    };
+
+    updateVisibleCount();
+    const observer = new ResizeObserver(updateVisibleCount);
+    observer.observe(mobileNav);
+
+    return () => observer.disconnect();
+  }, []);
 
   useEffect(() => {
     let scrollStopTimeout;
@@ -80,9 +113,14 @@ export default function Navbar({ t, lang, setLang }) {
           ))}
         </div>
 
-        <nav className="site-navbar__mobile-nav" aria-label={t.nav.ariaLabel}>
+        <nav
+          ref={mobileNavRef}
+          className="site-navbar__mobile-nav"
+          style={{ gridTemplateColumns: `repeat(${visibleMobileItems.length + 1}, minmax(0, 1fr))` }}
+          aria-label={t.nav.ariaLabel}
+        >
           <div className="site-navbar__mobile-links">
-            {navItems.map(({ key, href, Icon }) => (
+            {visibleMobileItems.map(({ key, href, Icon }) => (
               <a key={key} href={href} className="site-navbar__mobile-link" aria-label={t.nav[key]}>
                 <Icon size={16} aria-hidden="true" />
                 <span>{t.nav.mobile[key]}</span>
@@ -102,7 +140,7 @@ export default function Navbar({ t, lang, setLang }) {
           </button>
           {isMoreOpen && (
             <div className="site-navbar__mobile-overflow" role="menu" aria-label={t.nav.mobile.more}>
-              {navItems.slice(3).map(({ key, href, Icon }) => (
+              {mobileOverflowItems.map(({ key, href, Icon }) => (
                 <a
                   key={key}
                   href={href}
