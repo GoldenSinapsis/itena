@@ -26,7 +26,7 @@ export default function OrderBuilderSection({ t }) {
   const handleSubmit = (e) => {
     e.preventDefault();
     const message = `Halo itena., saya ingin memesan jasa.\n\n*Nama:* ${form.name}\n*Layanan:* ${form.service}\n*Budget:* ${form.budget}\n*Target Selesai:* ${form.deadline}\n*Fitur Tambahan:* ${form.features}`;
-    window.open(`https://wa.me/6283891412191?text=${encodeURIComponent(message)}`, '_blank');
+    window.open(`https://wa.me/62895352067354?text=${encodeURIComponent(message)}`, '_blank');
   };
 
   return (
