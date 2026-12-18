@@ -9,6 +9,7 @@ import {
   ShoppingBag,
   Store,
 } from 'lucide-react';
+import logo from '../assets/logo.png';
 import { scrollEvents } from '../hooks/useLenis';
 
 const navItems = [
@@ -82,6 +83,10 @@ export default function Navbar({ t, lang, setLang }) {
   return (
     <header className={`site-header${isScrolling ? ' site-header--scrolling' : ''}`}>
       <div className="site-navbar">
+        <a href="#" className="site-navbar__brand" aria-label="itena.">
+          <img src={logo} alt="itena." />
+        </a>
+
         <nav className="site-navbar__desktop-nav" aria-label={t.nav.ariaLabel}>
           <div className="site-navbar__links">
             {navItems.map((item) => (

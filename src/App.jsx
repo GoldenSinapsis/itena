@@ -27,7 +27,7 @@ export default function App() {
       <div className="min-h-screen ">
         <Navbar t={t} lang={lang} setLang={setLang} />
         <main>
-          <Hero t={t} />
+          <Hero t={t} lang={lang} setLang={setLang} />
           <UmkmSection t={t} />
           <Luxury3dSection t={t} />
           <AcademicSection t={t} />

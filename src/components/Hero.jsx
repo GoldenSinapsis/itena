@@ -1,6 +1,8 @@
 import { useEffect, useRef } from 'react';
 import { gsap } from 'gsap';
+import { motion } from 'motion/react';
 import { ArrowRight, ArrowUpRight, Sparkles } from 'lucide-react';
+import logo from '../assets/logo.png';
 import projects from '../data/projects.json';
 
 const featuredProjectOrder = [
@@ -13,7 +15,7 @@ const featuredProjectOrder = [
 const featuredProjects = featuredProjectOrder.flatMap((title) =>
   projects.filter((project) => project.title === title));
 
-export default function Hero({ t }) {
+export default function Hero({ t, lang, setLang }) {
   const containerRef = useRef(null);
   const titleRef = useRef(null);
   const subtitleRef = useRef(null);
@@ -37,6 +39,32 @@ export default function Hero({ t }) {
 
   return (
     <section ref={containerRef} className="hero-showcase">
+      <div className="hero-showcase__mobile-bar">
+        <a href="#" className="hero-showcase__mobile-brand" aria-label="itena.">
+          <img src={logo} alt="itena." />
+        </a>
+        <div className="site-navbar__desktop-languages" aria-label={t.nav.languageLabel}>
+          {['id', 'en'].map((language) => (
+            <button
+              key={language}
+              onClick={() => setLang(language)}
+              className={`site-navbar__language${lang === language ? ' is-active' : ''}`}
+              aria-label={language === 'id' ? 'Bahasa Indonesia' : 'English'}
+              aria-pressed={lang === language}
+            >
+              {lang === language && (
+                <motion.span
+                  layoutId="mobile-lang-pill"
+                  className="site-navbar__language-pill"
+                  transition={{ type: 'spring', stiffness: 420, damping: 32 }}
+                />
+              )}
+              <span className="site-navbar__language-label">{language}</span>
+            </button>
+          ))}
+        </div>
+      </div>
+
       <div className="hero-showcase__content">
         <p className="hero-showcase__eyebrow">
           <Sparkles size={14} aria-hidden="true" />
