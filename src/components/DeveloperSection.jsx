@@ -218,7 +218,7 @@ function DeveloperCard({ meta, profile, t, index }) {
 export default function DeveloperSection({ t }) {
   const handleTeamContact = () => {
     window.open(
-      `https://wa.me/6281234567890?text=${encodeURIComponent(t.developer.contactTeamMessage)}`,
+      `https://wa.me/62895352067354?text=${encodeURIComponent(t.developer.contactTeamMessage)}`,
       '_blank'
     );
   };

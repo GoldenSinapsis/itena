@@ -10,6 +10,7 @@ import PortfolioSection from './components/PortfolioSection';
 import DeveloperSection from './components/DeveloperSection';
 import OrderBuilderSection from './components/OrderBuilderSection';
 import Footer from './components/Footer';
+import ChatbotWidget from './components/ChatbotWidget';
 
 import id from './data/locales/id.json';
 import en from './data/locales/en.json';
@@ -24,7 +25,7 @@ export default function App() {
 
   return (
     <AppProvider>
-      <div className="min-h-screen ">
+      <div className="min-h-screen">
         <Navbar t={t} lang={lang} setLang={setLang} />
         <main>
           <Hero t={t} lang={lang} setLang={setLang} />
@@ -36,6 +37,7 @@ export default function App() {
           <OrderBuilderSection t={t} />
         </main>
         <Footer t={t} />
+        <ChatbotWidget lang={lang} />
       </div>
     </AppProvider>
   );

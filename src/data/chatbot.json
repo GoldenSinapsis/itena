@@ -1,0 +1,166 @@
+{
+  "id": {
+    "title": "Asisten itena.",
+    "subtitle": "Asisten virtual • Online",
+    "greeting": "Halo! Saya asisten virtual itena. Silakan pilih topik yang ingin kamu tanyakan:",
+    "backLabel": "← Kembali",
+    "restartLabel": "Mulai ulang",
+    "openLabel": "Tanya Asisten",
+    "closeLabel": "Tutup chat",
+    "nodes": {
+      "root": {
+        "text": "Halo! Saya asisten virtual itena. Silakan pilih topik yang ingin kamu tanyakan:",
+        "options": [
+          { "label": "Layanan apa saja?", "next": "services" },
+          { "label": "Estimasi harga", "next": "pricing" },
+          { "label": "Cara pesan", "next": "order" },
+          { "label": "Portofolio", "next": "portfolio" },
+          { "label": "Tim developer", "next": "team" }
+        ]
+      },
+      "services": {
+        "text": "itena. punya 3 kategori layanan utama. Pilih yang ingin kamu tahu:",
+        "options": [
+          { "label": "Solusi UMKM", "next": "svc_umkm" },
+          { "label": "3D Car Configurator", "next": "svc_luxury" },
+          { "label": "Jasa Akademik", "next": "svc_academic" }
+        ]
+      },
+      "svc_umkm": {
+        "text": "Solusi UMKM: automatisasi web (WA/Sheets/CRM), landing page bisnis, sistem pemesanan & kasir resto, serta manajemen pembukuan keuangan.",
+        "options": [
+          { "label": "Lihat paket UMKM", "action": "scroll:umkm" },
+          { "label": "Kembali ke layanan", "next": "services" }
+        ]
+      },
+      "svc_luxury": {
+        "text": "3D Car Configurator: preview 3D interaktif part aftermarket, pencocokan fitment real-time berdasarkan merk/model/tahun, dan estimasi performa sebelum checkout.",
+        "options": [
+          { "label": "Lihat section 3D", "action": "scroll:luxury" },
+          { "label": "Kembali ke layanan", "next": "services" }
+        ]
+      },
+      "svc_academic": {
+        "text": "Jasa Akademik: pembuatan aplikasi/web tugas akhir, makalah/laporan teknis, analisis data, dan presentasi.",
+        "options": [
+          { "label": "Lihat jasa akademik", "action": "scroll:academic" },
+          { "label": "Kembali ke layanan", "next": "services" }
+        ]
+      },
+      "pricing": {
+        "text": "Harga tergantung kompleksitas. Estimasi awal: Landing Page mulai Rp 1.5jt, Automatisasi mulai Rp 2.5jt, Pembukuan mulai Rp 3jt, Sistem Resto mulai Rp 5jt. Mau lihat detail paket?",
+        "options": [
+          { "label": "Lihat paket UMKM", "action": "scroll:umkm" },
+          { "label": "Konsultasi custom", "action": "whatsapp" },
+          { "label": "Kembali", "next": "root" }
+        ]
+      },
+      "order": {
+        "text": "Cara pesan: pilih paket / isi brief di section 'Cara Pesan', lalu klik kirim — brief otomatis dirangkum ke WhatsApp kami.",
+        "options": [
+          { "label": "Buka form order", "action": "scroll:order" },
+          { "label": "Chat WhatsApp", "action": "whatsapp" },
+          { "label": "Kembali", "next": "root" }
+        ]
+      },
+      "portfolio": {
+        "text": "Kami punya portofolio di berbagai kategori: UMKM & sistem, 3D configurator, dan proyek akademik. Mau lihat yang mana?",
+        "options": [
+          { "label": "Lihat semua portofolio", "action": "scroll:portfolio" },
+          { "label": "Proyek 3D", "action": "scroll:portfolio" },
+          { "label": "Kembali", "next": "root" }
+        ]
+      },
+      "team": {
+        "text": "itena. dikerjakan oleh 2 developer: Mr.Dev (back-office, Laravel/ASP.NET) dan RamForge (front-end, React, AI Automation/N8N).",
+        "options": [
+          { "label": "Lihat tim developer", "action": "scroll:developer" },
+          { "label": "Konsultasi dengan tim", "action": "whatsapp" },
+          { "label": "Kembali", "next": "root" }
+        ]
+      }
+    }
+  },
+  "en": {
+    "title": "itena. Assistant",
+    "subtitle": "Virtual assistant • Online",
+    "greeting": "Hi! I'm itena's virtual assistant. Please pick a topic you'd like to ask about:",
+    "backLabel": "← Back",
+    "restartLabel": "Restart",
+    "openLabel": "Ask Assistant",
+    "closeLabel": "Close chat",
+    "nodes": {
+      "root": {
+        "text": "Hi! I'm itena's virtual assistant. Please pick a topic you'd like to ask about:",
+        "options": [
+          { "label": "What services?", "next": "services" },
+          { "label": "Pricing estimate", "next": "pricing" },
+          { "label": "How to order", "next": "order" },
+          { "label": "Portfolio", "next": "portfolio" },
+          { "label": "Developer team", "next": "team" }
+        ]
+      },
+      "services": {
+        "text": "itena. has 3 main service categories. Pick one:",
+        "options": [
+          { "label": "UMKM Solutions", "next": "svc_umkm" },
+          { "label": "3D Car Configurator", "next": "svc_luxury" },
+          { "label": "Academic Support", "next": "svc_academic" }
+        ]
+      },
+      "svc_umkm": {
+        "text": "UMKM Solutions: web automation (WA/Sheets/CRM), business landing pages, resto ordering & POS systems, and financial bookkeeping.",
+        "options": [
+          { "label": "See UMKM packages", "action": "scroll:umkm" },
+          { "label": "Back to services", "next": "services" }
+        ]
+      },
+      "svc_luxury": {
+        "text": "3D Car Configurator: interactive 3D aftermarket part preview, real-time fitment matching by make/model/year, and performance estimates before checkout.",
+        "options": [
+          { "label": "See 3D section", "action": "scroll:luxury" },
+          { "label": "Back to services", "next": "services" }
+        ]
+      },
+      "svc_academic": {
+        "text": "Academic Support: application/web development for final projects, technical papers/reports, data analysis, and presentations.",
+        "options": [
+          { "label": "See academic support", "action": "scroll:academic" },
+          { "label": "Back to services", "next": "services" }
+        ]
+      },
+      "pricing": {
+        "text": "Pricing depends on complexity. Rough estimates: Landing Page from $100, Automation from $150, Bookkeeping from $200, Resto System from $350. Want details?",
+        "options": [
+          { "label": "See UMKM packages", "action": "scroll:umkm" },
+          { "label": "Custom consultation", "action": "whatsapp" },
+          { "label": "Back", "next": "root" }
+        ]
+      },
+      "order": {
+        "text": "How to order: pick a package or fill the brief in the 'How to Order' section, then hit send — the brief is summarized straight into WhatsApp.",
+        "options": [
+          { "label": "Open order form", "action": "scroll:order" },
+          { "label": "Chat on WhatsApp", "action": "whatsapp" },
+          { "label": "Back", "next": "root" }
+        ]
+      },
+      "portfolio": {
+        "text": "We have portfolio across categories: UMKM & systems, 3D configurator, and academic projects. Which one?",
+        "options": [
+          { "label": "View all portfolio", "action": "scroll:portfolio" },
+          { "label": "3D projects", "action": "scroll:portfolio" },
+          { "label": "Back", "next": "root" }
+        ]
+      },
+      "team": {
+        "text": "itena. is run by 2 developers: Mr.Dev (back-office, Laravel/ASP.NET) and RamForge (front-end, React, AI Automation/N8N).",
+        "options": [
+          { "label": "See developer team", "action": "scroll:developer" },
+          { "label": "Consult with the team", "action": "whatsapp" },
+          { "label": "Back", "next": "root" }
+        ]
+      }
+    }
+  }
+}
