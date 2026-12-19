@@ -135,6 +135,11 @@
   },
   "footer": {
     "desc": "A grounded digital studio. We help UMKM, businesses, and students grow through appropriate technology.",
-    "rights": "All Rights Reserved."
+    "rights": "All Rights Reserved.",
+    "socialTitle": "Social media",
+    "exploreTitle": "Explore",
+    "helpTitle": "Help",
+    "contactTitle": "Contact",
+    "location": "Indonesia"
   }
 }

@@ -135,6 +135,11 @@
   },
   "footer": {
     "desc": "Studio digital yang membumi. Kami membantu UMKM, bisnis, dan mahasiswa bertumbuh lewat teknologi yang tepat guna.",
-    "rights": "Hak Cipta Dilindungi."
+    "rights": "Hak Cipta Dilindungi.",
+    "socialTitle": "Media sosial",
+    "exploreTitle": "Jelajahi",
+    "helpTitle": "Bantuan",
+    "contactTitle": "Kontak",
+    "location": "Indonesia"
   }
 }
