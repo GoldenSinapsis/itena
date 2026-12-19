@@ -14,7 +14,7 @@ export default function AcademicSection({ t }) {
 
   const handleConsult = () => {
     const message = `Halo itena., saya mahasiswa dan butuh bantuan tugas akademik dengan tenggat waktu *${deadline}*. Mohon info lebih lanjut.`;
-    window.open(`https://wa.me/6281234567890?text=${encodeURIComponent(message)}`, '_blank');
+    window.open(`https://wa.me/62895352067354?text=${encodeURIComponent(message)}`, '_blank');
   };
 
   const handleDeadline = (d) => {
