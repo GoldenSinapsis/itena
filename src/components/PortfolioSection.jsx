@@ -63,7 +63,7 @@ function ProjectCard({ project, t, lang, onOpen }) {
       whileHover={{ y: -6 }}
       transition={{ type: 'spring', stiffness: 380, damping: 26 }}
       onClick={() => onOpen(project)}
-      className="group cursor-pointer w-[260px] sm:w-[300px] shrink-0"
+      className="group cursor-pointer w-[220px] sm:w-[260px] lg:w-[300px] shrink-0"
     >
       <div className="relative aspect-video overflow-hidden rounded-m3-xl bg-surface-container-highest shadow-md group-hover:shadow-xl transition-shadow">
         {project.video ? (
@@ -99,9 +99,13 @@ function ProjectCard({ project, t, lang, onOpen }) {
 // Marquee row: duplikat item 2x supaya loop mulus
 function MarqueeRow({ items, direction = 'left', t, lang, onOpen }) {
   const duplicated = useMemo(() => [...items, ...items], [items]);
+  if (duplicated.length === 0) return null;
 
   return (
-    <div className="portfolio-marquee">
+    <div
+      className="portfolio-marquee relative w-full overflow-hidden"
+      data-direction={direction}
+    >
       <div className={`portfolio-marquee__track portfolio-marquee__track--${direction}`}>
         {duplicated.map((project, idx) => (
           <ProjectCard
@@ -158,6 +162,62 @@ export default function PortfolioSection({ t, lang }) {
 
   return (
     <section id="portfolio" className="py-24 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+      {/* Scoped CSS — marquee loop + responsive tanpa sentuh index.css */}
+      <style>{`
+        @keyframes pf-marquee-left {
+          0%   { transform: translate3d(0, 0, 0); }
+          100% { transform: translate3d(-50%, 0, 0); }
+        }
+        @keyframes pf-marquee-right {
+          0%   { transform: translate3d(-50%, 0, 0); }
+          100% { transform: translate3d(0, 0, 0); }
+        }
+        .portfolio-marquee {
+          -webkit-mask-image: linear-gradient(to right, transparent 0, #000 6%, #000 94%, transparent 100%);
+                  mask-image: linear-gradient(to right, transparent 0, #000 6%, #000 94%, transparent 100%);
+        }
+        .portfolio-marquee__track {
+          display: flex;
+          gap: 1.5rem;
+          width: max-content;
+          will-change: transform;
+        }
+        .portfolio-marquee__track--left {
+          animation: pf-marquee-left 55s linear infinite;
+        }
+        .portfolio-marquee__track--right {
+          animation: pf-marquee-right 55s linear infinite;
+        }
+        .portfolio-marquee:hover .portfolio-marquee__track,
+        .portfolio-marquee:focus-within .portfolio-marquee__track {
+          animation-play-state: paused;
+        }
+        @media (max-width: 640px) {
+          .portfolio-marquee__track {
+            gap: 1rem;
+          }
+          .portfolio-marquee__track--left,
+          .portfolio-marquee__track--right {
+            animation-duration: 75s;
+          }
+          .portfolio-marquee {
+            -webkit-mask-image: linear-gradient(to right, transparent 0, #000 8%, #000 92%, transparent 100%);
+                    mask-image: linear-gradient(to right, transparent 0, #000 8%, #000 92%, transparent 100%);
+          }
+        }
+        @media (prefers-reduced-motion: reduce) {
+          .portfolio-marquee {
+            -webkit-mask-image: none;
+                    mask-image: none;
+            overflow-x: auto;
+          }
+          .portfolio-marquee__track--left,
+          .portfolio-marquee__track--right {
+            animation: none;
+          }
+        }
+      `}</style>
+
       <div className="mb-12">
         <h2 className="text-4xl sm:text-5xl font-bold tracking-tight leading-[1.1] text-on-surface mb-6">
           {t.portfolio.title}
@@ -176,7 +236,7 @@ export default function PortfolioSection({ t, lang }) {
       </div>
 
       {/* MARQUEE LOOP — 2 row, arah berlawanan */}
-      <div className="space-y-8 -mx-4 sm:-mx-6 lg:-mx-8">
+      <div className="space-y-6 sm:space-y-8 -mx-4 sm:-mx-6 lg:-mx-8">
         {rowA.length > 0 && (
           <MarqueeRow items={rowA} direction="left" t={t} lang={lang} onOpen={setSelectedProject} />
         )}
