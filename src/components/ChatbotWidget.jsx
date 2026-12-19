@@ -31,7 +31,6 @@ function BackdropPattern() {
   );
 }
 
-// Chip saran cepat saat root
 const quickChips = {
   id: [
     { label: 'Layanan', next: 'services' },
@@ -162,7 +161,7 @@ export default function ChatbotWidget({ lang = 'id' }) {
       {/* ============ Floating Button ============ */}
       <motion.button
         onClick={isOpen ? handleClose : handleOpen}
-        className="fixed bottom-5 right-4 sm:bottom-6 sm:right-6 z-[60] w-14 h-14 rounded-full bg-primary text-on-primary shadow-2xl flex items-center justify-center"
+        className="fixed bottom-24 right-4 sm:bottom-6 sm:right-6 z-[60] w-14 h-14 rounded-full bg-primary text-on-primary shadow-2xl flex items-center justify-center"
         aria-label={isOpen ? data.closeLabel : data.openLabel}
         whileHover={{ scale: 1.08 }}
         whileTap={{ scale: 0.92 }}
@@ -226,13 +225,15 @@ export default function ChatbotWidget({ lang = 'id' }) {
             transition={{ type: 'spring', stiffness: 320, damping: 28 }}
             className="
               fixed z-[60]
-              right-3 sm:right-6
-              bottom-[5.25rem] sm:bottom-24
-              w-[min(380px,calc(100vw-1.5rem))]
-              h-[min(580px,calc(100dvh-6.5rem))]
+              right-3 left-3 sm:left-auto sm:right-6
+              top-4 sm:top-auto
+              bottom-[9.5rem] sm:bottom-24
+              sm:w-[min(380px,calc(100vw-1.5rem))]
+              sm:h-[min(580px,calc(100dvh-7rem))]
               bg-surface-container-lowest rounded-m3-xl shadow-2xl
               overflow-hidden flex flex-col
-              border border-outline-variant/40 origin-bottom-right
+              border border-outline-variant/40
+              origin-top sm:origin-bottom-right
             "
           >
             {/* Header */}
