@@ -96,28 +96,49 @@
   },
   "developer": {
     "label": "The Developers",
-    "title": "Two Developers Behind itena.",
-    "subtitle": "We handle every project end-to-end with complementary stacks — from back-office systems to front-end and AI automation.",
-    "stackLabel": "Tech Stack",
-    "certLabel": "Certifications",
-    "contactLabel": "Contact",
-    "footerNote": "Need a project that combines both our strengths? Just reach out.",
+    "title": "Team itena",
+    "experienceLabel": "Experience",
+    "footerNote": "Need a project that brings the team together? Just reach out.",
     "cta": "Consult with the Team",
     "contactTeamMessage": "Hi itena., I'd like to consult about a project with the developer team.",
-    "profiles": {
-      "mrdev": {
+    "members": [
+      {
+        "id": "mrdev-1",
+        "name": "Mr.Dev",
         "role": "Web Developer",
         "bio": "A developer focused on back-office systems and internal applications. Experienced in CRUD, RESTful API integration, debugging, and translating business requirements into functional features — from Laravel to ASP.NET MVC.",
-        "highlight": "Experienced at two companies: Pro Int Dinamika (ASP.NET MVC, C#) and Inovasi Teknologi Indonesia (Laravel back-office, POS, CS ticketing).",
-        "certs": ["BNSP Junior Web Programmer", "BNSP Software Development"]
+        "photo": "/profile/68766ee9-70d1-4dc3-9287-fb2706c43195.jpg",
+        "experience": [
+          { "name": "IGENIA", "image": "/image-pengalaman/igenia.png" },
+          { "name": "Nutrifood", "image": "/image-pengalaman/nutrifood.png" },
+          { "name": "Pro-Int Dinamika", "image": "/image-pengalaman/proint.png" }
+        ]
       },
-      "ramforge": {
-        "role": "Front-End & AI Automation",
-        "bio": "A Front-End Web Developer also active in AI Automation. Focused on React, Tailwind, and N8N workflows — combining clean interfaces with smart automation behind the scenes.",
-        "highlight": "1-year internship at PT Exorty Starcore: ReactJS, Jinja HTML, Tailwind, Bootstrap — plus AI experiments (N8N workflow, Python ML, FastAPI).",
-        "certs": []
+      {
+        "id": "mrdev-2",
+        "name": "Mr.Dev",
+        "role": "Web Developer",
+        "bio": "A developer focused on back-office systems and internal applications. Experienced in CRUD, RESTful API integration, debugging, and translating business requirements into functional features — from Laravel to ASP.NET MVC.",
+        "photo": "/profile/68766ee9-70d1-4dc3-9287-fb2706c43195.jpg",
+        "experience": [
+          { "name": "IGENIA", "image": "/image-pengalaman/igenia.png" },
+          { "name": "Nutrifood", "image": "/image-pengalaman/nutrifood.png" },
+          { "name": "Pro-Int Dinamika", "image": "/image-pengalaman/proint.png" }
+        ]
+      },
+      {
+        "id": "mrdev-3",
+        "name": "Mr.Dev",
+        "role": "Web Developer",
+        "bio": "A developer focused on back-office systems and internal applications. Experienced in CRUD, RESTful API integration, debugging, and translating business requirements into functional features — from Laravel to ASP.NET MVC.",
+        "photo": "/profile/68766ee9-70d1-4dc3-9287-fb2706c43195.jpg",
+        "experience": [
+          { "name": "IGENIA", "image": "/image-pengalaman/igenia.png" },
+          { "name": "Nutrifood", "image": "/image-pengalaman/nutrifood.png" },
+          { "name": "Pro-Int Dinamika", "image": "/image-pengalaman/proint.png" }
+        ]
       }
-    }
+    ]
   },
   "order": {
     "label": "Custom Order",
