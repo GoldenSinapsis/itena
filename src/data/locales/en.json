@@ -104,9 +104,9 @@
     "members": [
       {
         "id": "annafi",
-        "name": "Annafi",
+        "name": "Annaafi",
         "role": "Coordinator & QA",
-        "bio": "Builds and develops the Futami website while ensuring product quality through quality assurance processes.",
+        "bio": "A coordinator and QA professional who designs and develops operational web applications—ranging from reporting and inventory systems to data management. Experienced in structuring workflows, conducting testing and debugging, and ensuring that every feature remains stable prior to release.",
         "photo": "/profile/Annafi.jpeg",
         "experience": [
           { "name": "Futami", "image": "/image-pengalaman/futami.png" }
@@ -144,10 +144,26 @@
       "name": "Your Name",
       "serviceType": "Service Type",
       "services": ["UMKM & Systems", "3D Configurator", "Academic Project"],
+      "serviceDescriptions": [
+        "Business websites & automation",
+        "Interactive product visualization",
+        "Academic projects & applications",
+        "Tell us what you have in mind"
+      ],
+      "otherService": "Other",
+      "otherServiceLabel": "Other service type",
+      "otherServicePlaceholder": "Enter the service you need",
       "budget": "Estimated Budget",
       "deadline": "Target Completion",
       "features": "Additional Features",
-      "submit": "Send Brief via WhatsApp"
+      "submit": "Send Brief via WhatsApp",
+      "preview": {
+        "title": "Message preview",
+        "hint": "Your WhatsApp message, in real time",
+        "typing": "Typing",
+        "messageLabel": "WhatsApp message preview",
+        "sent": "Sent"
+      }
     }
   },
   "footer": {

@@ -104,9 +104,9 @@
     "members": [
       {
         "id": "annafi",
-        "name": "Annafi",
-        "role": "Koor & QA",
-        "bio": "Membuat dan mengembangkan website Futami, sekaligus memastikan kualitas produk melalui proses quality assurance.",
+        "name": "Annaafi",
+        "role": "Koordinator & QA",
+        "bio": "Koordinator dan QA yang merancang serta mengembangkan aplikasi web operasional—mulai dari sistem pelaporan, inventaris, hingga manajemen data. Terbiasa menyusun alur kerja, testing, debugging, dan memastikan setiap fitur berjalan stabil sebelum rilis.",
         "photo": "/profile/Annafi.jpeg",
         "experience": [
           { "name": "Futami", "image": "/image-pengalaman/futami.png" }
@@ -144,10 +144,26 @@
       "name": "Nama Anda",
       "serviceType": "Jenis Layanan",
       "services": ["UMKM & Sistem", "3D Configurator", "Tugas Kuliah"],
+      "serviceDescriptions": [
+        "Website & otomasi bisnis",
+        "Visualisasi produk interaktif",
+        "Proyek akademik & aplikasi",
+        "Ceritakan kebutuhan unik Anda"
+      ],
+      "otherService": "Lainnya",
+      "otherServiceLabel": "Jenis layanan lainnya",
+      "otherServicePlaceholder": "Tulis jenis layanan yang Anda butuhkan",
       "budget": "Estimasi Budget",
       "deadline": "Target Selesai",
       "features": "Fitur Tambahan",
-      "submit": "Kirim Brief via WhatsApp"
+      "submit": "Kirim Brief via WhatsApp",
+      "preview": {
+        "title": "Preview pesan",
+        "hint": "Pesan WhatsApp Anda, secara langsung",
+        "typing": "Sedang menulis",
+        "messageLabel": "Preview pesan WhatsApp",
+        "sent": "Terkirim"
+      }
     }
   },
   "footer": {
