@@ -103,35 +103,31 @@
     "contactTeamMessage": "Halo itena., saya ingin konsultasi proyek dengan tim developer.",
     "members": [
       {
-        "id": "mrdev-1",
-        "name": "Mr.Dev",
-        "role": "Web Developer",
-        "bio": "Developer yang fokus pada back-office system dan aplikasi internal. Terbiasa menangani CRUD, integrasi RESTful API, debugging, dan implementasi kebutuhan bisnis jadi fitur fungsional — dari Laravel hingga ASP.NET MVC.",
-        "photo": "/profile/68766ee9-70d1-4dc3-9287-fb2706c43195.jpg",
+        "id": "annafi",
+        "name": "Annafi",
+        "role": "Koor & QA",
+        "bio": "Membuat dan mengembangkan website Futami, sekaligus memastikan kualitas produk melalui proses quality assurance.",
+        "photo": "/profile/Annafi.jpeg",
         "experience": [
-          { "name": "IGENIA", "image": "/image-pengalaman/igenia.png" },
-          { "name": "Nutrifood", "image": "/image-pengalaman/nutrifood.png" },
-          { "name": "Pro-Int Dinamika", "image": "/image-pengalaman/proint.png" }
+          { "name": "Futami", "image": "/image-pengalaman/futami.png" }
         ]
       },
       {
-        "id": "mrdev-2",
-        "name": "Mr.Dev",
+        "id": "zacky",
+        "name": "Zacky",
         "role": "Web Developer",
-        "bio": "Developer yang fokus pada back-office system dan aplikasi internal. Terbiasa menangani CRUD, integrasi RESTful API, debugging, dan implementasi kebutuhan bisnis jadi fitur fungsional — dari Laravel hingga ASP.NET MVC.",
-        "photo": "/profile/68766ee9-70d1-4dc3-9287-fb2706c43195.jpg",
+        "bio": "Developer yang fokus pada full-stack web development dan AI automation. Terbiasa menangani antarmuka web (ReactJS, Tailwind CSS), integrasi REST API (FastAPI, Laravel), hingga alur kerja otomasi berbasis n8n dan Python.",
+        "photo": "/profile/Zacky.jpeg",
         "experience": [
-          { "name": "IGENIA", "image": "/image-pengalaman/igenia.png" },
-          { "name": "Nutrifood", "image": "/image-pengalaman/nutrifood.png" },
-          { "name": "Pro-Int Dinamika", "image": "/image-pengalaman/proint.png" }
+          { "name": "Starcore", "image": "/image-pengalaman/starcore.png" }
         ]
       },
       {
-        "id": "mrdev-3",
-        "name": "Mr.Dev",
+        "id": "rapiudin",
+        "name": "Rapiudin",
         "role": "Web Developer",
         "bio": "Developer yang fokus pada back-office system dan aplikasi internal. Terbiasa menangani CRUD, integrasi RESTful API, debugging, dan implementasi kebutuhan bisnis jadi fitur fungsional — dari Laravel hingga ASP.NET MVC.",
-        "photo": "/profile/68766ee9-70d1-4dc3-9287-fb2706c43195.jpg",
+        "photo": "/profile/Rapiudin.jpg",
         "experience": [
           { "name": "IGENIA", "image": "/image-pengalaman/igenia.png" },
           { "name": "Nutrifood", "image": "/image-pengalaman/nutrifood.png" },

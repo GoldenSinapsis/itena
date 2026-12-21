@@ -219,7 +219,7 @@ export default function PortfolioSection({ t, lang }) {
       `}</style>
 
       <div className="mb-12">
-        <h2 className="text-4xl sm:text-5xl font-bold tracking-tight leading-[1.1] text-on-surface mb-6">
+        <h2 className="text-2xl sm:text-3xl font-bold tracking-tight leading-[1.1] text-on-surface mb-6">
           {t.portfolio.title}
         </h2>
         <div className="flex flex-wrap gap-2">

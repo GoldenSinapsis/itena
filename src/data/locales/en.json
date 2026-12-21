@@ -103,35 +103,31 @@
     "contactTeamMessage": "Hi itena., I'd like to consult about a project with the developer team.",
     "members": [
       {
-        "id": "mrdev-1",
-        "name": "Mr.Dev",
-        "role": "Web Developer",
-        "bio": "A developer focused on back-office systems and internal applications. Experienced in CRUD, RESTful API integration, debugging, and translating business requirements into functional features — from Laravel to ASP.NET MVC.",
-        "photo": "/profile/68766ee9-70d1-4dc3-9287-fb2706c43195.jpg",
+        "id": "annafi",
+        "name": "Annafi",
+        "role": "Coordinator & QA",
+        "bio": "Builds and develops the Futami website while ensuring product quality through quality assurance processes.",
+        "photo": "/profile/Annafi.jpeg",
         "experience": [
-          { "name": "IGENIA", "image": "/image-pengalaman/igenia.png" },
-          { "name": "Nutrifood", "image": "/image-pengalaman/nutrifood.png" },
-          { "name": "Pro-Int Dinamika", "image": "/image-pengalaman/proint.png" }
+          { "name": "Futami", "image": "/image-pengalaman/futami.png" }
         ]
       },
       {
-        "id": "mrdev-2",
-        "name": "Mr.Dev",
+        "id": "zacky",
+        "name": "Zacky",
         "role": "Web Developer",
-        "bio": "A developer focused on back-office systems and internal applications. Experienced in CRUD, RESTful API integration, debugging, and translating business requirements into functional features — from Laravel to ASP.NET MVC.",
-        "photo": "/profile/68766ee9-70d1-4dc3-9287-fb2706c43195.jpg",
+        "bio": "Developer focused on full-stack web development and AI automation. Experienced in web interfaces (ReactJS, Tailwind CSS), REST API integrations (FastAPI, Laravel), and automation workflows using n8n and Python.",
+        "photo": "/profile/Zacky.jpeg",
         "experience": [
-          { "name": "IGENIA", "image": "/image-pengalaman/igenia.png" },
-          { "name": "Nutrifood", "image": "/image-pengalaman/nutrifood.png" },
-          { "name": "Pro-Int Dinamika", "image": "/image-pengalaman/proint.png" }
+          { "name": "Starcore", "image": "/image-pengalaman/starcore.png" }
         ]
       },
       {
-        "id": "mrdev-3",
-        "name": "Mr.Dev",
+        "id": "rapiudin",
+        "name": "Rapiudin",
         "role": "Web Developer",
         "bio": "A developer focused on back-office systems and internal applications. Experienced in CRUD, RESTful API integration, debugging, and translating business requirements into functional features — from Laravel to ASP.NET MVC.",
-        "photo": "/profile/68766ee9-70d1-4dc3-9287-fb2706c43195.jpg",
+        "photo": "/profile/Rapiudin.jpg",
         "experience": [
           { "name": "IGENIA", "image": "/image-pengalaman/igenia.png" },
           { "name": "Nutrifood", "image": "/image-pengalaman/nutrifood.png" },
