@@ -1,4 +1,4 @@
-import { useState, useRef, useEffect, useMemo } from 'react';
+import { useState, useRef, useEffect, useMemo, useCallback } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import {
   MessageCircle, X, Bot, RotateCcw, ArrowLeft,
@@ -46,12 +46,40 @@ const quickChips = {
   ],
 };
 
+// Cegah scroll bocor ke body: hanya scroll di container yang sedang di-hover
+function useScrollLock(containerRef) {
+  useEffect(() => {
+    const el = containerRef.current;
+    if (!el) return undefined;
+
+    const onWheel = (e) => {
+      // Selalu cegah body ikut scroll saat wheel di area chat
+      e.preventDefault();
+      // Scroll manual ke container
+      el.scrollTop += e.deltaY;
+    };
+
+    const onTouchMove = (e) => {
+      // Cegah body scroll saat touch di area chat
+      e.preventDefault();
+    };
+
+    el.addEventListener('wheel', onWheel, { passive: false });
+    el.addEventListener('touchmove', onTouchMove, { passive: false });
+    return () => {
+      el.removeEventListener('wheel', onWheel);
+      el.removeEventListener('touchmove', onTouchMove);
+    };
+  }, [containerRef]);
+}
+
 export default function ChatbotWidget({ lang = 'id' }) {
   const [isOpen, setIsOpen] = useState(false);
   const [history, setHistory] = useState([]);
   const [currentNodeId, setCurrentNodeId] = useState('root');
   const [isTyping, setIsTyping] = useState(false);
   const scrollRef = useRef(null);
+  const optionsRef = useRef(null);
   const typingTimer = useRef(null);
 
   const data = chatbot[lang] || chatbot.id;
@@ -62,6 +90,20 @@ export default function ChatbotWidget({ lang = 'id' }) {
     if (typeof window === 'undefined') return false;
     return window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   }, []);
+
+  // Lock scroll body saat chat terbuka
+  useEffect(() => {
+    if (!isOpen) return undefined;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    return () => {
+      document.body.style.overflow = prevOverflow || '';
+    };
+  }, [isOpen]);
+
+  // Cegah scroll bocor ke body di area pesan & opsi
+  useScrollLock(scrollRef);
+  useScrollLock(optionsRef);
 
   useEffect(() => {
     setCurrentNodeId('root');
@@ -156,6 +198,11 @@ export default function ChatbotWidget({ lang = 'id' }) {
     }
   };
 
+  // Cegah event wheel di panel ikut ke body (capture)
+  const stopWheelPropagation = useCallback((e) => {
+    e.stopPropagation();
+  }, []);
+
   return (
     <>
       {/* ============ Floating Button ============ */}
@@ -219,6 +266,7 @@ export default function ChatbotWidget({ lang = 'id' }) {
       <AnimatePresence>
         {isOpen && (
           <motion.div
+            onWheel={stopWheelPropagation}
             initial={{ opacity: 0, y: 24, scale: 0.94 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 24, scale: 0.94 }}
@@ -234,6 +282,7 @@ export default function ChatbotWidget({ lang = 'id' }) {
               overflow-hidden flex flex-col
               border border-outline-variant/40
               origin-top sm:origin-bottom-right
+              overscroll-contain
             "
           >
             {/* Header */}
@@ -280,7 +329,12 @@ export default function ChatbotWidget({ lang = 'id' }) {
             {/* Messages */}
             <div
               ref={scrollRef}
-              className="relative flex-1 overflow-y-auto px-4 py-4 space-y-3 bg-[#FAF7F2]"
+              className="chat-scroll relative flex-1 overflow-y-auto px-4 py-4 space-y-3 bg-[#FAF7F2] overscroll-contain"
+              style={{
+                overscrollBehavior: 'contain',
+                scrollbarWidth: 'thin',
+                scrollbarColor: 'rgba(73,52,116,0.35) transparent',
+              }}
             >
               <BackdropPattern />
 
@@ -379,7 +433,15 @@ export default function ChatbotWidget({ lang = 'id' }) {
             </div>
 
             {/* Options */}
-            <div className="relative border-t border-outline-variant/40 bg-surface-container-low p-3 space-y-2 shrink-0 max-h-[45%] overflow-y-auto">
+            <div
+              ref={optionsRef}
+              className="chat-scroll relative border-t border-outline-variant/40 bg-surface-container-low p-3 space-y-2 shrink-0 max-h-[45%] overflow-y-auto overscroll-contain"
+              style={{
+                overscrollBehavior: 'contain',
+                scrollbarWidth: 'thin',
+                scrollbarColor: 'rgba(73,52,116,0.35) transparent',
+              }}
+            >
               <AnimatePresence mode="popLayout">
                 {!isTyping && node.options?.map((opt, i) => (
                   <motion.button
@@ -435,6 +497,23 @@ export default function ChatbotWidget({ lang = 'id' }) {
                 </motion.button>
               </div>
             </div>
+
+            {/* Scrollbar styling (webkit) — scoped ke panel chat */}
+            <style>{`
+              .chat-scroll::-webkit-scrollbar {
+                width: 6px;
+              }
+              .chat-scroll::-webkit-scrollbar-track {
+                background: transparent;
+              }
+              .chat-scroll::-webkit-scrollbar-thumb {
+                background: rgba(73, 52, 116, 0.35);
+                border-radius: 9999px;
+              }
+              .chat-scroll::-webkit-scrollbar-thumb:hover {
+                background: rgba(73, 52, 116, 0.55);
+              }
+            `}</style>
           </motion.div>
         )}
       </AnimatePresence>
