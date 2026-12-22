@@ -1,4 +1,4 @@
-import { useState, useRef, useEffect, useMemo } from 'react';
+import { useState, useRef, useEffect, useMemo, useCallback } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { X, Play } from 'lucide-react';
 import projects from '../data/projects.json';
@@ -13,29 +13,34 @@ function getProjectText(project, lang) {
   return project.i18n?.[lang] || fallback;
 }
 
-function VideoThumb({ src, poster, fallback }) {
+function VideoThumb({ src, poster, fallback, isHovered }) {
   const ref = useRef(null);
-  const [isVisible, setIsVisible] = useState(false);
 
+  // Play saat hover, pause + reset ke awal saat tidak hover
   useEffect(() => {
-    const el = ref.current;
-    if (!el) return;
-    const observer = new IntersectionObserver(
-      ([entry]) => setIsVisible(entry.isIntersecting),
-      { threshold: 0.3 }
-    );
-    observer.observe(el);
-    return () => observer.disconnect();
-  }, []);
+    const video = ref.current;
+    if (!video) return;
 
-  useEffect(() => {
-    if (!ref.current) return;
-    if (isVisible) {
-      ref.current.play().catch(() => {});
+    if (isHovered) {
+      // Pastikan mulai dari awal setiap kali hover
+      try {
+        video.currentTime = 0;
+      } catch {
+        // Abaikan jika metadata belum siap
+      }
+      video.play().catch(() => {});
     } else {
-      ref.current.pause();
+      video.pause();
     }
-  }, [isVisible]);
+  }, [isHovered]);
+
+  // Cleanup: pause saat unmount
+  useEffect(() => {
+    const video = ref.current;
+    return () => {
+      if (video) video.pause();
+    };
+  }, []);
 
   return (
     <video
@@ -45,6 +50,7 @@ function VideoThumb({ src, poster, fallback }) {
       muted
       loop
       playsInline
+      preload="metadata"
       className="w-full h-full object-cover"
       onError={(e) => {
         e.target.style.display = 'none';
@@ -58,16 +64,28 @@ function VideoThumb({ src, poster, fallback }) {
 
 function ProjectCard({ project, t, lang, onOpen }) {
   const txt = getProjectText(project, lang);
+  const [isHovered, setIsHovered] = useState(false);
+
+  const handlePointerEnter = useCallback(() => setIsHovered(true), []);
+  const handlePointerLeave = useCallback(() => setIsHovered(false), []);
+
   return (
     <motion.div
       whileHover={{ y: -6 }}
       transition={{ type: 'spring', stiffness: 380, damping: 26 }}
       onClick={() => onOpen(project)}
+      onPointerEnter={handlePointerEnter}
+      onPointerLeave={handlePointerLeave}
       className="group cursor-pointer w-[220px] sm:w-[260px] lg:w-[300px] shrink-0"
     >
       <div className="relative aspect-video overflow-hidden rounded-m3-xl bg-surface-container-highest shadow-md group-hover:shadow-xl transition-shadow">
         {project.video ? (
-          <VideoThumb src={project.video} poster={project.media} fallback={project.media} />
+          <VideoThumb
+            src={project.video}
+            poster={project.media}
+            fallback={project.media}
+            isHovered={isHovered}
+          />
         ) : (
           <img
             src={project.media}

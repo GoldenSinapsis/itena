@@ -1,8 +1,8 @@
 import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import {
-  Zap, ShoppingCart, Utensils, Wallet, Check, ArrowRight,
-  X, Clock, RefreshCw, MessageCircle
+  Zap, ShoppingCart, Check, ArrowRight,
+  X, Clock, RefreshCw, MessageCircle, Store, Box, Sparkles, ShieldCheck, Globe
 } from 'lucide-react';
 import { useApp } from '../context/AppContext';
 import { scrollEvents } from '../hooks/useLenis';
@@ -10,44 +10,57 @@ import { scrollEvents } from '../hooks/useLenis';
 const WHATSAPP_NUMBER = '62895352067354';
 
 const iconMap = {
-  automation: Zap,
   landing: ShoppingCart,
-  resto: Utensils,
-  finance: Wallet,
+  company: Store,
+  'company-pro': Sparkles,
+  'toko-katalog': Box,
+  'toko-online-pro': Zap,
 };
 
-const packageOrder = ['automation', 'landing', 'resto', 'finance'];
+const packageOrder = [
+  'landing',
+  'company',
+  'company-pro',
+  'toko-katalog',
+  'toko-online-pro',
+];
 
 const packageTheme = {
-  automation: {
-    chipActive: 'bg-primary text-on-primary border-primary',
-    chipInactive: 'text-primary/80 hover:bg-primary/10',
-    iconActive: 'bg-white/15 text-white',
-    badge: 'bg-primary/10 text-primary',
-  },
   landing: {
     chipActive: 'bg-tertiary text-on-tertiary border-tertiary',
     chipInactive: 'text-tertiary/90 hover:bg-tertiary/10',
     iconActive: 'bg-black/10 text-on-tertiary',
     badge: 'bg-tertiary/15 text-tertiary',
   },
-  resto: {
+  company: {
+    chipActive: 'bg-primary text-on-primary border-primary',
+    chipInactive: 'text-primary/80 hover:bg-primary/10',
+    iconActive: 'bg-white/15 text-white',
+    badge: 'bg-primary/10 text-primary',
+  },
+  'company-pro': {
     chipActive: 'bg-secondary text-on-secondary border-secondary',
     chipInactive: 'text-secondary/80 hover:bg-secondary/10',
     iconActive: 'bg-white/15 text-white',
     badge: 'bg-secondary/10 text-secondary',
   },
-  finance: {
+  'toko-katalog': {
     chipActive: 'bg-primary-container text-on-primary-container border-primary-container',
     chipInactive: 'text-on-primary-container/80 hover:bg-primary-container/40',
     iconActive: 'bg-primary/15 text-primary',
     badge: 'bg-primary-container/60 text-on-primary-container',
   },
+  'toko-online-pro': {
+    chipActive: 'bg-primary text-on-primary border-primary',
+    chipInactive: 'text-primary/80 hover:bg-primary/10',
+    iconActive: 'bg-white/15 text-white',
+    badge: 'bg-primary/10 text-primary',
+  },
 };
 
 export default function UmkmSection({ t }) {
   const { setSelectedPackage } = useApp();
-  const [activePreview, setActivePreview] = useState('automation');
+  const [activePreview, setActivePreview] = useState('landing');
   const [modalPkg, setModalPkg] = useState(null);
 
   const packages = [...t.umkm.packages].sort(
@@ -67,7 +80,7 @@ export default function UmkmSection({ t }) {
 
   const handleSendWhatsApp = () => {
     if (!modalPkg) return;
-    const message = `Halo itena., saya tertarik dengan paket *${modalPkg.title}* (${modalPkg.price}). Mohon info lebih lanjut.`;
+    const message = `Halo itena., saya tertarik dengan paket *${modalPkg.title}* (${modalPkg.price}). Mohon info lebih lanjut.\n\n_Estimasi: ${modalPkg.eta}._\n_${t.umkm.warrantyNote}_\n_${t.umkm.domainNote}_\n_${t.umkm.taxNote}_`;
     window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`, '_blank');
     closeModal();
   };
@@ -103,7 +116,7 @@ export default function UmkmSection({ t }) {
             {packages.map((pkg) => {
               const Icon = iconMap[pkg.id] || Zap;
               const isActive = activePreview === pkg.id;
-              const theme = packageTheme[pkg.id] || packageTheme.automation;
+              const theme = packageTheme[pkg.id] || packageTheme.landing;
               return (
                 <button
                   key={pkg.id}
@@ -129,14 +142,14 @@ export default function UmkmSection({ t }) {
           </div>
         </div>
 
-        {/* Kartu detail paket aktif — TANPA harga */}
+        {/* Kartu detail paket aktif */}
         <motion.div
           layout
           className="bg-white border border-outline-variant/40 rounded-m3-xl p-5 sm:p-6 flex flex-col"
           transition={{ type: 'spring', stiffness: 420, damping: 32 }}
         >
           <div className="mb-4">
-            <p className={`inline-block text-xs font-semibold uppercase tracking-wider mb-2 px-2.5 py-1 rounded-m3-full ${(packageTheme[activePkg.id] || packageTheme.automation).badge}`}>
+            <p className={`inline-block text-xs font-semibold uppercase tracking-wider mb-2 px-2.5 py-1 rounded-m3-full ${(packageTheme[activePkg.id] || packageTheme.landing).badge}`}>
               {t.umkm.label}
             </p>
             <h3 className="text-lg font-bold text-on-surface mb-2">{activePkg.title}</h3>
@@ -154,7 +167,27 @@ export default function UmkmSection({ t }) {
             ))}
           </ul>
 
-          <div className="flex items-center justify-end gap-4 pt-4 border-t border-outline-variant/40">
+          {/* Hint member — tanpa total member */}
+          <div className="rounded-m3-lg bg-surface-container-low p-3 mb-4 space-y-1.5">
+            <p className="text-[11px] font-semibold text-on-surface-variant uppercase tracking-wider">
+              Info Perpanjangan & Member
+            </p>
+            <p className="text-xs text-on-surface-variant">{activePkg.renewalHint}</p>
+            <p className="text-xs text-on-surface-variant">{activePkg.memberHint}</p>
+            <p className="text-xs text-primary font-medium flex items-start gap-1.5">
+              <ShieldCheck size={13} className="mt-0.5 shrink-0" />
+              {activePkg.memberBenefit}
+            </p>
+          </div>
+
+          <div className="flex items-center justify-between gap-4 pt-4 border-t border-outline-variant/40">
+            <div className="text-left">
+              <p className="text-xs font-semibold text-on-surface-variant uppercase tracking-wider mb-0.5">
+                {t.order?.form?.priceLabel || 'Estimasi Harga'}
+              </p>
+              <p className="text-lg font-extrabold text-on-surface">{activePkg.price}</p>
+              <p className="text-[11px] text-on-surface-variant mt-0.5">{activePkg.eta}</p>
+            </div>
             <button
               onClick={() => openModal(activePkg)}
               className="inline-flex items-center justify-center px-3.5 py-2 rounded-m3-full bg-[#fbf2e5] text-[#795624] text-xs font-semibold transition-colors hover:bg-[#f6e8d2]"
@@ -163,6 +196,28 @@ export default function UmkmSection({ t }) {
             </button>
           </div>
         </motion.div>
+
+        {/* Note-note di bawah kartu */}
+        <div className="mt-4 space-y-1.5">
+          {t.umkm.warrantyNote && (
+            <p className="flex items-start gap-1.5 text-xs text-on-surface-variant">
+              <ShieldCheck size={13} className="mt-0.5 shrink-0 text-primary" />
+              {t.umkm.warrantyNote}
+            </p>
+          )}
+          {t.umkm.domainNote && (
+            <p className="flex items-start gap-1.5 text-xs text-on-surface-variant">
+              <Globe size={13} className="mt-0.5 shrink-0 text-primary" />
+              {t.umkm.domainNote}
+            </p>
+          )}
+          {t.umkm.taxNote && (
+            <p className="text-xs text-on-surface-variant italic">{t.umkm.taxNote}</p>
+          )}
+          {t.umkm.customNote && (
+            <p className="text-xs text-on-surface-variant">{t.umkm.customNote}</p>
+          )}
+        </div>
       </div>
 
       {/* MODAL DETAIL PAKET */}
@@ -192,7 +247,7 @@ export default function UmkmSection({ t }) {
                   <X size={18} />
                 </button>
 
-                <p className={`inline-block text-xs font-semibold uppercase tracking-wider mb-2 px-2.5 py-1 rounded-m3-full ${(packageTheme[modalPkg.id] || packageTheme.automation).badge}`}>
+                <p className={`inline-block text-xs font-semibold uppercase tracking-wider mb-2 px-2.5 py-1 rounded-m3-full ${(packageTheme[modalPkg.id] || packageTheme.landing).badge}`}>
                   {t.umkm.label}
                 </p>
 
@@ -210,7 +265,7 @@ export default function UmkmSection({ t }) {
                     </p>
                     <p className="text-2xl font-extrabold text-on-surface">{modalPkg.price}</p>
                   </div>
-                  <span className={`text-[11px] font-semibold px-2.5 py-1 rounded-m3-full ${(packageTheme[modalPkg.id] || packageTheme.automation).badge}`}>
+                  <span className={`text-[11px] font-semibold px-2.5 py-1 rounded-m3-full ${(packageTheme[modalPkg.id] || packageTheme.landing).badge}`}>
                     {t.umkm.label}
                   </span>
                 </div>
@@ -231,28 +286,56 @@ export default function UmkmSection({ t }) {
                   </ul>
                 </div>
 
-                <div className="grid grid-cols-2 gap-3 mb-6">
+                {/* Estimasi + hint perpanjangan */}
+                <div className="grid grid-cols-2 gap-3 mb-3">
                   <div className="rounded-m3-lg bg-surface-container-low p-3">
                     <div className="flex items-center gap-1.5 text-[11px] font-semibold text-on-surface-variant uppercase tracking-wider mb-1">
                       <Clock size={13} /> Estimasi
                     </div>
-                    <p className="text-sm font-semibold text-on-surface">3–14 hari kerja</p>
+                    <p className="text-sm font-semibold text-on-surface">{modalPkg.eta}</p>
                   </div>
                   <div className="rounded-m3-lg bg-surface-container-low p-3">
                     <div className="flex items-center gap-1.5 text-[11px] font-semibold text-on-surface-variant uppercase tracking-wider mb-1">
-                      <RefreshCw size={13} /> Revisi
+                      <RefreshCw size={13} /> Perpanjangan
                     </div>
-                    <p className="text-sm font-semibold text-on-surface">2–3x revisi</p>
+                    <p className="text-sm font-semibold text-on-surface">{modalPkg.renewalHint}</p>
                   </div>
+                </div>
+
+                <div className="rounded-m3-lg bg-surface-container-low p-3 mb-6">
+                  <div className="flex items-center gap-1.5 text-[11px] font-semibold text-on-surface-variant uppercase tracking-wider mb-1">
+                    <Sparkles size={13} /> Member
+                  </div>
+                  <p className="text-sm font-semibold text-on-surface">{modalPkg.memberHint}</p>
+                  <p className="mt-1.5 text-xs text-primary font-medium flex items-start gap-1.5">
+                    <ShieldCheck size={13} className="mt-0.5 shrink-0" />
+                    {modalPkg.memberBenefit}
+                  </p>
+                </div>
+
+                {/* Note garansi, domain, pajak */}
+                <div className="space-y-1.5 mb-5">
+                  {t.umkm.warrantyNote && (
+                    <p className="flex items-start gap-1.5 text-[11px] text-on-surface-variant">
+                      <ShieldCheck size={12} className="mt-0.5 shrink-0 text-primary" />
+                      {t.umkm.warrantyNote}
+                    </p>
+                  )}
+                  {t.umkm.domainNote && (
+                    <p className="flex items-start gap-1.5 text-[11px] text-on-surface-variant">
+                      <Globe size={12} className="mt-0.5 shrink-0 text-primary" />
+                      {t.umkm.domainNote}
+                    </p>
+                  )}
+                  {t.umkm.taxNote && (
+                    <p className="text-[11px] text-on-surface-variant italic">{t.umkm.taxNote}</p>
+                  )}
                 </div>
 
                 <button onClick={handleSendWhatsApp} className="m3-btn-primary w-full">
                   <MessageCircle size={17} className="mr-2" />
                   Lanjut ke WhatsApp
                 </button>
-                <p className="text-[11px] text-on-surface-variant text-center mt-3">
-                  Kamu akan diarahkan ke WhatsApp dengan pesan yang sudah terisi otomatis.
-                </p>
               </div>
             </motion.div>
           </motion.div>

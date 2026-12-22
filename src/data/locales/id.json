@@ -29,52 +29,116 @@
   "umkm": {
     "label": "Solusi UMKM",
     "title": "Tinggalkan Cara Manual. Otomatiskan Bisnis Anda.",
-    "subtitle": "Pilih paket yang paling sesuai dengan kebutuhan operasional harian Anda.",
+    "subtitle": "Pilih paket yang paling sesuai dengan kebutuhan operasional harian Anda. Harga belum termasuk pajak/biaya transaksi pihak ketiga apabila diberlakukan oleh klien atau payment gateway.",
     "packages": [
       {
-        "id": "automation",
-        "title": "Web Automatisasi & Integrasi",
-        "desc": "Sinkronisasi form/order langsung ke WhatsApp, Google Sheets, CRM, atau notifikasi otomatis.",
-        "features": ["Integrasi WhatsApp API", "Sinkronisasi Google Sheets", "Notifikasi Email Otomatis"],
-        "price": "Mulai Rp 2.5jt"
-      },
-      {
         "id": "landing",
-        "title": "Web Landing Page Bisnis",
-        "desc": "Profil usaha cepat, katalog produk, SEO lokal, tombol order langsung.",
-        "features": ["Desain Responsif", "SEO Lokal", "Katalog Produk"],
-        "price": "Mulai Rp 1.5jt"
+        "title": "Landing Page",
+        "desc": "Halaman landing profesional untuk profil bisnis, katalog produk, SEO lokal, dan tombol order langsung.",
+        "features": ["Responsive Design", "SEO Lokal", "Katalog Produk", "Tombol Order Langsung"],
+        "price": "Rp 2,5 jt",
+        "eta": "3 hari kerja",
+        "renewalHint": "Perpanjangan non-member: Rp 1,0 jt/thn",
+        "memberHint": "Member: perpanjangan infra Rp 650 rb/thn + care Rp 100 rb/bln",
+        "memberBenefit": "Web dijaga & dirawat rutin (update, backup, monitoring) selama masa member."
       },
       {
-        "id": "resto",
-        "title": "Sistem Pemesanan & Kasir Resto",
-        "desc": "Menu digital QR/meja, keranjang pesanan real-time, status antrean dapur, rekap order.",
-        "features": ["QR Code Menu", "Real-time Order", "Dashboard Dapur"],
-        "price": "Mulai Rp 5jt"
+        "id": "company",
+        "title": "Company Profile",
+        "desc": "Website profil perusahaan lengkap dengan struktur rapi, halaman layanan, dan informasi kontak.",
+        "features": ["Struktur Rapi", "Halaman Layanan", "Informasi Kontak", "SEO Dasar"],
+        "price": "Rp 5,0 jt",
+        "eta": "5 hari kerja",
+        "renewalHint": "Perpanjangan non-member: Rp 2,0 jt/thn",
+        "memberHint": "Member: perpanjangan infra Rp 1,2 jt/thn + care Rp 200 rb/bln",
+        "memberBenefit": "Web dijaga & dirawat rutin (update, backup, monitoring) selama masa member."
       },
       {
-        "id": "finance",
-        "title": "Manajemen & Pembukuan Keuangan",
-        "desc": "Pencatatan arus kas masuk/keluar, laba-rugi otomatis, laporan stok & export spreadsheet.",
-        "features": ["Arus Kas", "Laba Rugi Otomatis", "Export Excel"],
-        "price": "Mulai Rp 3jt"
+        "id": "company-pro",
+        "title": "Company Profile Pro",
+        "desc": "Company profile tingkat lanjut dengan fitur lebih lengkap dan desain premium.",
+        "features": ["Desain Premium", "Fitur Lengkap", "SEO Lanjutan", "Integrasi Kontak"],
+        "price": "Rp 7,5 jt",
+        "eta": "7 hari kerja",
+        "renewalHint": "Perpanjangan non-member: Rp 3,0 jt/thn",
+        "memberHint": "Member: perpanjangan infra Rp 1,8 jt/thn + care Rp 300 rb/bln",
+        "memberBenefit": "Web dijaga & dirawat rutin (update, backup, monitoring) selama masa member."
+      },
+      {
+        "id": "toko-katalog",
+        "title": "Toko Katalog",
+        "desc": "Website toko online dengan katalog produk yang rapi dan mudah dikelola.",
+        "features": ["Katalog Produk", "Manajemen Produk", "Tampilan Rapi", "Pencarian Produk"],
+        "price": "Rp 7,5 jt",
+        "eta": "5 hari kerja",
+        "renewalHint": "Perpanjangan non-member: Rp 3,0 jt/thn",
+        "memberHint": "Member: perpanjangan infra Rp 1,8 jt/thn + care Rp 250 rb/bln",
+        "memberBenefit": "Web dijaga & dirawat rutin (update, backup, monitoring) selama masa member."
+      },
+      {
+        "id": "toko-online-pro",
+        "title": "Toko Online Pro",
+        "desc": "Toko online lengkap dengan sistem pemesanan, pembayaran, dan manajemen pesanan.",
+        "features": ["Sistem Pemesanan", "Integrasi Pembayaran", "Manajemen Pesanan", "Dashboard Admin"],
+        "price": "Rp 15,0 jt",
+        "eta": "10 hari kerja",
+        "renewalHint": "Perpanjangan non-member: Rp 5,0 jt/thn",
+        "memberHint": "Member: perpanjangan infra Rp 3,0 jt/thn + care Rp 500 rb/bln",
+        "memberBenefit": "Web dijaga & dirawat rutin (update, backup, monitoring) selama masa member."
       }
     ],
-    "orderBtn": "Pesan Paket Ini"
+    "orderBtn": "Pesan Paket Ini",
+    "customNote": "Butuh Web App / 3D custom? Harga sesuai scope — konsultasi dulu.",
+    "warrantyNote": "Garansi 1 bulan setelah pembuatan untuk non-member. Member mendapat perawatan rutin selama masa member.",
+    "domainNote": "Domain default gratis. Domain khusus (mis. .com di awal) dan perpanjangan domain dikenakan biaya tambahan (selisih domain).",
+    "taxNote": "Harga belum termasuk pajak/biaya transaksi pihak ketiga apabila diberlakukan oleh klien atau payment gateway."
   },
   "luxury": {
     "label": "3D Car Configurator",
     "title": "Lihat Part Terpasang Sebelum Beli.",
-    "subtitle": "Preview 3D interaktif, pencocokan fitment real-time berdasarkan merk, model, dan tahun. Pastikan part cocok sebelum checkout.",
-    "cta": "Cek Kecocokan Part"
+    "subtitle": "Preview 3D interaktif, pencocokan fitment real-time berdasarkan merk, model, dan tahun. Pastikan cocok sebelum checkout.",
+    "cta": "Cek Kecocokan Part",
+    "note": "Harga Custom 3D/Web App sesuai scope — termasuk infra + admin, retainer/SLA. Garansi 1 bulan setelah pembuatan untuk non-member."
   },
   "academic": {
     "label": "Jasa Akademik",
-    "title": "Bantuan Profesional untuk Tugas Kuliah Anda.",
-    "subtitle": "Pembuatan aplikasi/web tugas akhir, makalah/laporan teknis, analisis data, presentasi.",
+    "title": "Bantuan Profesional untuk Tugas Kuliah & Sekolah.",
+    "subtitle": "Pembuatan aplikasi/web tugas akhir, makalah/laporan teknis, analisis data, presentasi, hingga jasa joki tugas harian.",
     "deadlineLabel": "Pilih Tenggat Waktu",
     "deadlines": ["1 Minggu", "2 Minggu", "1 Bulan"],
-    "cta": "Konsultasi Sekarang"
+    "cta": "Konsultasi Sekarang",
+    "jokiPrice": "Mulai Rp 25 rb",
+    "jokiNote": "Jasa Joki/Tugas: 1–7 hari. Meliputi PPT, PR, makalah, kliping, poster, laporan PKL, esai, hingga coding dasar.",
+    "warrantyNote": "Garansi 1 bulan setelah pembuatan untuk non-member.",
+    "taxNote": "Harga belum termasuk pajak/biaya transaksi pihak ketiga apabila diberlakukan oleh klien atau payment gateway.",
+    "jokiCategories": {
+      "sekolah": [
+        "PPT / Presentasi",
+        "PR / Latihan Soal",
+        "Makalah & Kliping",
+        "Poster / Infografis / Pamflet",
+        "Laporan PKL / Prakerin (SMK)",
+        "Esai, Cerpen, & Puisi",
+        "Tugas Praktik IT / Coding Dasar"
+      ],
+      "kuliah": [
+        "Makalah & Paper",
+        "Jurnal & Review Jurnal",
+        "Skripsi / Tugas Akhir / Tesis",
+        "Parafrase & Cek Turnitin",
+        "Presentasi (PPT) & Script",
+        "Project Coding & Aplikasi",
+        "Desain & Arsitektur",
+        "Translate & Proofreading"
+      ],
+      "instansi": [
+        "Input & Olah Data Excel / Google Sheets",
+        "Laporan Kerja / Proposal Bisnis / LPJ",
+        "Desain Grafis",
+        "CV, Surat Lamaran, & Portofolio",
+        "Editing Video & Konten"
+      ]
+    }
   },
   "portfolio": {
     "label": "Portofolio",
@@ -83,7 +147,7 @@
       "all": "Semua",
       "umkm": "UMKM & Sistem",
       "luxury": "3D Configurator",
-      "academic": "Tugas Kuliah"
+      "academic": "Proyek Akademik"
     },
     "viewCase": "Lihat Studi Kasus",
     "modal": {
@@ -96,17 +160,17 @@
   },
   "developer": {
     "label": "Tim Developer",
-    "title": "Team itena",
+    "title": "Tim itena",
     "experienceLabel": "Pengalaman",
-    "footerNote": "Butuh proyek yang memerlukan kolaborasi tim? Langsung chat kami aja.",
+    "footerNote": "Butuh proyek yang membutuhkan kolaborasi tim? Hubungi kami.",
     "cta": "Konsultasi dengan Tim",
     "contactTeamMessage": "Halo itena., saya ingin konsultasi proyek dengan tim developer.",
     "members": [
       {
         "id": "annafi",
         "name": "Annaafi",
-        "role": "Koordinator & QA",
-        "bio": "Koordinator dan QA yang merancang serta mengembangkan aplikasi web operasional—mulai dari sistem pelaporan, inventaris, hingga manajemen data. Terbiasa menyusun alur kerja, testing, debugging, dan memastikan setiap fitur berjalan stabil sebelum rilis.",
+        "role": "Coordinator & QA",
+        "bio": "Koordinator dan QA profesional yang merancang dan mengembangkan aplikasi web operasional — mulai dari sistem pelaporan dan inventaris hingga manajemen data. Berpengalaman dalam menyusun alur kerja, melakukan pengujian dan debugging, serta memastikan setiap fitur stabil sebelum rilis.",
         "photo": "/profile/Annafi.jpeg",
         "experience": [
           { "name": "Futami", "image": "/image-pengalaman/futami.png" }
@@ -116,7 +180,7 @@
         "id": "zacky",
         "name": "Zacky",
         "role": "Web Developer",
-        "bio": "Developer yang fokus pada full-stack web development dan AI automation. Terbiasa menangani antarmuka web (ReactJS, Tailwind CSS), integrasi REST API (FastAPI, Laravel), hingga alur kerja otomasi berbasis n8n dan Python.",
+        "bio": "Developer yang fokus pada full-stack web development dan AI automation. Berpengalaman dalam antarmuka web (ReactJS, Tailwind CSS), integrasi REST API (FastAPI, Laravel), dan alur otomatisasi menggunakan n8n dan Python.",
         "photo": "/profile/Zacky.jpeg",
         "experience": [
           { "name": "Starcore", "image": "/image-pengalaman/starcore.png" }
@@ -126,7 +190,7 @@
         "id": "rapiudin",
         "name": "Rapiudin",
         "role": "Web Developer",
-        "bio": "Developer yang fokus pada back-office system dan aplikasi internal. Terbiasa menangani CRUD, integrasi RESTful API, debugging, dan implementasi kebutuhan bisnis jadi fitur fungsional — dari Laravel hingga ASP.NET MVC.",
+        "bio": "Developer yang fokus pada back-office systems dan aplikasi internal. Berpengalaman dalam CRUD, integrasi RESTful API, debugging, dan menerjemahkan kebutuhan bisnis menjadi fitur fungsional — dari Laravel hingga ASP.NET MVC.",
         "photo": "/profile/Rapiudin.jpg",
         "experience": [
           { "name": "IGENIA", "image": "/image-pengalaman/igenia.png" },
@@ -139,35 +203,46 @@
   "order": {
     "label": "Custom Order",
     "title": "Rancang Brief Proyek Anda.",
-    "subtitle": "Isi detail di bawah ini dan kami akan merangkumnya untuk Anda kirim via WhatsApp.",
+    "subtitle": "Isi detail di bawah dan kami akan merangkumnya untuk Anda kirim via WhatsApp.",
     "form": {
       "name": "Nama Anda",
       "serviceType": "Jenis Layanan",
-      "services": ["UMKM & Sistem", "3D Configurator", "Tugas Kuliah"],
+      "services": ["UMKM & Systems", "3D Configurator", "Academic Project"],
       "serviceDescriptions": [
-        "Website & otomasi bisnis",
+        "Website bisnis & otomatisasi",
         "Visualisasi produk interaktif",
         "Proyek akademik & aplikasi",
-        "Ceritakan kebutuhan unik Anda"
+        "Ceritakan yang Anda butuhkan"
       ],
       "otherService": "Lainnya",
-      "otherServiceLabel": "Jenis layanan lainnya",
-      "otherServicePlaceholder": "Tulis jenis layanan yang Anda butuhkan",
+      "otherServiceLabel": "Jenis layanan lain",
+      "otherServicePlaceholder": "Masukkan layanan yang Anda butuhkan",
       "budget": "Estimasi Budget",
       "deadline": "Target Selesai",
       "features": "Fitur Tambahan",
       "submit": "Kirim Brief via WhatsApp",
+      "priceLabel": "Estimasi Harga",
+      "priceMap": {
+        "UMKM & Systems": "Rp 2,5 jt – Rp 15 jt (sesuai paket)",
+        "3D Configurator": "Sesuai scope — konsultasi",
+        "Academic Project": "Mulai Rp 25 rb (joki) / sesuai scope (aplikasi)",
+        "Lainnya": "Sesuai scope"
+      },
+      "warrantyNote": "Garansi 1 bulan setelah pembuatan untuk non-member.",
+      "domainNote": "Domain default gratis. Domain khusus & perpanjangan domain dikenakan biaya tambahan.",
+      "taxNote": "Harga belum termasuk pajak/biaya transaksi pihak ketiga apabila diberlakukan oleh klien atau payment gateway.",
       "preview": {
         "title": "Preview pesan",
-        "hint": "Pesan WhatsApp Anda, secara langsung",
-        "typing": "Sedang menulis",
+        "hint": "Pesan WhatsApp Anda, real-time",
+        "typing": "Mengetik",
         "messageLabel": "Preview pesan WhatsApp",
         "sent": "Terkirim"
       }
     }
   },
   "footer": {
-    "desc": "Studio digital yang membumi. Kami membantu UMKM, bisnis, dan mahasiswa bertumbuh lewat teknologi yang tepat guna.",
+    "desc": "Studio digital yang membumi. Kami membantu UMKM, bisnis, dan pelajar tumbuh melalui teknologi yang tepat.",
+    "note": "Harga belum termasuk pajak/biaya transaksi pihak ketiga apabila diberlakukan oleh klien atau payment gateway. Domain default gratis; domain khusus dan perpanjangan domain dikenakan biaya tambahan (selisih domain). Garansi 1 bulan setelah pembuatan untuk non-member.",
     "rights": "Hak Cipta Dilindungi.",
     "socialTitle": "Media sosial",
     "exploreTitle": "Jelajahi",

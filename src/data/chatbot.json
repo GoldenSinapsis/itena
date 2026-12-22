@@ -27,28 +27,28 @@
         ]
       },
       "svc_umkm": {
-        "text": "Solusi UMKM: automatisasi web (WA/Sheets/CRM), landing page bisnis, sistem pemesanan & kasir resto, serta manajemen pembukuan keuangan.",
+        "text": "Solusi UMKM: Landing Page, Company Profile, Company Profile Pro, Toko Katalog, Toko Online Pro — plus custom Web App / 3D sesuai scope. Non-member dapat garansi 1 bulan setelah pembuatan; member dapat perawatan rutin (web dijaga & dirawat). Domain default gratis, domain khusus & perpanjangan biaya tambahan.",
         "options": [
           { "label": "Lihat paket UMKM", "action": "scroll:umkm" },
           { "label": "Kembali ke layanan", "next": "services" }
         ]
       },
       "svc_luxury": {
-        "text": "3D Car Configurator: preview 3D interaktif part aftermarket, pencocokan fitment real-time berdasarkan merk/model/tahun, dan estimasi performa sebelum checkout.",
+        "text": "3D Car Configurator: preview 3D interaktif part aftermarket, pencocokan fitment real-time berdasarkan merk/model/tahun, dan estimasi performa sebelum checkout. Harga Custom 3D/Web App sesuai scope — termasuk infra + admin, retainer/SLA. Garansi 1 bulan setelah pembuatan untuk non-member.",
         "options": [
           { "label": "Lihat section 3D", "action": "scroll:luxury" },
           { "label": "Kembali ke layanan", "next": "services" }
         ]
       },
       "svc_academic": {
-        "text": "Jasa Akademik: pembuatan aplikasi/web tugas akhir, makalah/laporan teknis, analisis data, dan presentasi.",
+        "text": "Jasa Akademik: jasa joki/tugas mulai Rp 25 rb (1–7 hari) untuk sekolah, kuliah, dan instansi — plus pembuatan aplikasi/web tugas akhir, makalah/laporan teknis, analisis data, dan presentasi. Garansi 1 bulan setelah pembuatan untuk non-member.",
         "options": [
           { "label": "Lihat jasa akademik", "action": "scroll:academic" },
           { "label": "Kembali ke layanan", "next": "services" }
         ]
       },
       "pricing": {
-        "text": "Harga tergantung kompleksitas. Estimasi awal: Landing Page mulai Rp 1.5jt, Automatisasi mulai Rp 2.5jt, Pembukuan mulai Rp 3jt, Sistem Resto mulai Rp 5jt. Mau lihat detail paket?",
+        "text": "Harga tergantung paket. Estimasi: Landing Page Rp 2,5 jt (3 hari kerja), Company Profile Rp 5,0 jt (5 hari), Company Profile Pro Rp 7,5 jt (7 hari), Toko Katalog Rp 7,5 jt (5 hari), Toko Online Pro Rp 15,0 jt (10 hari). Jasa Joki/Tugas mulai Rp 25 rb. Non-member garansi 1 bulan setelah pembuatan; member dapat perawatan rutin. Domain default gratis, domain khusus & perpanjangan biaya tambahan. Harga belum termasuk pajak/biaya transaksi pihak ketiga apabila diberlakukan oleh klien atau payment gateway. Mau lihat detail paket?",
         "options": [
           { "label": "Lihat paket UMKM", "action": "scroll:umkm" },
           { "label": "Konsultasi custom", "action": "whatsapp" },
@@ -72,7 +72,7 @@
         ]
       },
       "team": {
-        "text": "itena. dikerjakan oleh 2 developer: Mr.Dev (back-office, Laravel/ASP.NET) dan RamForge (front-end, React, AI Automation/N8N).",
+        "text": "itena. dikerjakan oleh 3 orang: Annaafi (Coordinator & QA), Zacky (Web Developer — React, FastAPI, n8n), dan Rapiudin (Web Developer — Laravel, ASP.NET MVC).",
         "options": [
           { "label": "Lihat tim developer", "action": "scroll:developer" },
           { "label": "Konsultasi dengan tim", "action": "whatsapp" },
@@ -109,28 +109,28 @@
         ]
       },
       "svc_umkm": {
-        "text": "UMKM Solutions: web automation (WA/Sheets/CRM), business landing pages, resto ordering & POS systems, and financial bookkeeping.",
+        "text": "UMKM Solutions: Landing Page, Company Profile, Company Profile Pro, Catalog Store, Online Store Pro — plus custom Web App / 3D based on scope. Non-members get a 1-month warranty after build; members get routine maintenance (website maintained & cared for). Default domain is free; custom domains & renewals incur additional fees.",
         "options": [
           { "label": "See UMKM packages", "action": "scroll:umkm" },
           { "label": "Back to services", "next": "services" }
         ]
       },
       "svc_luxury": {
-        "text": "3D Car Configurator: interactive 3D aftermarket part preview, real-time fitment matching by make/model/year, and performance estimates before checkout.",
+        "text": "3D Car Configurator: interactive 3D aftermarket part preview, real-time fitment matching by make/model/year, and performance estimates before checkout. Custom 3D/Web App pricing based on scope — includes infra + admin, retainer/SLA. 1-month warranty after build for non-members.",
         "options": [
           { "label": "See 3D section", "action": "scroll:luxury" },
           { "label": "Back to services", "next": "services" }
         ]
       },
       "svc_academic": {
-        "text": "Academic Support: application/web development for final projects, technical papers/reports, data analysis, and presentations.",
+        "text": "Academic Support: assignment/joki service from Rp 25K (1–7 days) for school, college, and institutions — plus application/web development for final projects, technical papers/reports, data analysis, and presentations. 1-month warranty after build for non-members.",
         "options": [
           { "label": "See academic support", "action": "scroll:academic" },
           { "label": "Back to services", "next": "services" }
         ]
       },
       "pricing": {
-        "text": "Pricing depends on complexity. Rough estimates: Landing Page from $100, Automation from $150, Bookkeeping from $200, Resto System from $350. Want details?",
+        "text": "Pricing depends on package. Estimates: Landing Page Rp 2.5M (3 working days), Company Profile Rp 5.0M (5 days), Company Profile Pro Rp 7.5M (7 days), Catalog Store Rp 7.5M (5 days), Online Store Pro Rp 15.0M (10 days). Assignment/Joki service starts at Rp 25K. Non-members get a 1-month warranty after build; members get routine maintenance. Default domain is free; custom domains & renewals incur additional fees. Prices exclude tax/third-party transaction fees if applied by the client or payment gateway. Want package details?",
         "options": [
           { "label": "See UMKM packages", "action": "scroll:umkm" },
           { "label": "Custom consultation", "action": "whatsapp" },
@@ -154,7 +154,7 @@
         ]
       },
       "team": {
-        "text": "itena. is run by 2 developers: Mr.Dev (back-office, Laravel/ASP.NET) and RamForge (front-end, React, AI Automation/N8N).",
+        "text": "itena. is run by 3 people: Annaafi (Coordinator & QA), Zacky (Web Developer — React, FastAPI, n8n), and Rapiudin (Web Developer — Laravel, ASP.NET MVC).",
         "options": [
           { "label": "See developer team", "action": "scroll:developer" },
           { "label": "Consult with the team", "action": "whatsapp" },
