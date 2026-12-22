@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { ArrowRight, BarChart3, Clock, Code2, FileText, GraduationCap, Presentation } from 'lucide-react';
+import { ArrowRight, BarChart3, Clock, Code2, FileText, GraduationCap, Presentation, Sparkles, ShieldCheck } from 'lucide-react';
 import { scrollEvents } from '../hooks/useLenis';
 
 const services = [
@@ -13,7 +13,7 @@ export default function AcademicSection({ t }) {
   const [deadline, setDeadline] = useState(t.academic.deadlines[0]);
 
   const handleConsult = () => {
-    const message = `Halo itena., saya mahasiswa dan butuh bantuan tugas akademik dengan tenggat waktu *${deadline}*. Mohon info lebih lanjut.`;
+    const message = `Halo itena., saya butuh bantuan tugas akademik (jasa joki/tugas) dengan tenggat waktu *${deadline}*. Mohon info lebih lanjut.`;
     window.open(`https://wa.me/62895352067354?text=${encodeURIComponent(message)}`, '_blank');
   };
 
@@ -37,6 +37,24 @@ export default function AcademicSection({ t }) {
             <p className="text-xs sm:text-sm text-on-surface-variant leading-relaxed max-w-2xl">
               {t.academic.subtitle}
             </p>
+            {t.academic.jokiPrice && (
+              <p className="mt-3 inline-flex items-center gap-2 text-xs font-semibold text-tertiary bg-tertiary/10 px-3 py-1.5 rounded-m3-full">
+                <Sparkles size={13} />
+                <span>{t.academic.jokiPrice}</span>
+                <span className="font-normal text-on-surface-variant">— {t.academic.jokiNote}</span>
+              </p>
+            )}
+            <div className="mt-3 space-y-1">
+              {t.academic.warrantyNote && (
+                <p className="flex items-start gap-1.5 text-[11px] text-on-surface-variant">
+                  <ShieldCheck size={12} className="mt-0.5 shrink-0 text-primary" />
+                  {t.academic.warrantyNote}
+                </p>
+              )}
+              {t.academic.taxNote && (
+                <p className="text-[11px] text-on-surface-variant italic">{t.academic.taxNote}</p>
+              )}
+            </div>
           </div>
         </div>
 

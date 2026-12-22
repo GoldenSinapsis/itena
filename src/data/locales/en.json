@@ -29,52 +29,116 @@
   "umkm": {
     "label": "UMKM Solutions",
     "title": "Leave Manual Processes. Automate Your Business.",
-    "subtitle": "Choose the package that best fits your daily operational needs.",
+    "subtitle": "Choose the package that best fits your daily operational needs. Prices exclude tax/third-party transaction fees if applied by the client or payment gateway.",
     "packages": [
       {
-        "id": "automation",
-        "title": "Web Automation & Integration",
-        "desc": "Sync forms/orders directly to WhatsApp, Google Sheets, CRM, or automated notifications.",
-        "features": ["WhatsApp API Integration", "Google Sheets Sync", "Automated Email Notifications"],
-        "price": "From $150"
-      },
-      {
         "id": "landing",
-        "title": "Business Landing Page",
-        "desc": "Fast business profile, product catalog, local SEO, direct order buttons.",
-        "features": ["Responsive Design", "Local SEO", "Product Catalog"],
-        "price": "From $100"
+        "title": "Landing Page",
+        "desc": "Professional landing page for business profile, product catalog, local SEO, and direct order buttons.",
+        "features": ["Responsive Design", "Local SEO", "Product Catalog", "Direct Order Button"],
+        "price": "Rp 2.5M",
+        "eta": "3 working days",
+        "renewalHint": "Non-member renewal: Rp 1.0M/yr",
+        "memberHint": "Member: infra renewal Rp 650K/yr + care Rp 100K/mo",
+        "memberBenefit": "Website is maintained & cared for routinely (updates, backup, monitoring) during membership."
       },
       {
-        "id": "resto",
-        "title": "Resto Ordering & POS System",
-        "desc": "Digital QR/table menu, real-time order cart, kitchen queue status, order recap.",
-        "features": ["QR Code Menu", "Real-time Order", "Kitchen Dashboard"],
-        "price": "From $350"
+        "id": "company",
+        "title": "Company Profile",
+        "desc": "Complete company profile website with structured layout, service pages, and contact information.",
+        "features": ["Structured Layout", "Service Pages", "Contact Info", "Basic SEO"],
+        "price": "Rp 5.0M",
+        "eta": "5 working days",
+        "renewalHint": "Non-member renewal: Rp 2.0M/yr",
+        "memberHint": "Member: infra renewal Rp 1.2M/yr + care Rp 200K/mo",
+        "memberBenefit": "Website is maintained & cared for routinely (updates, backup, monitoring) during membership."
       },
       {
-        "id": "finance",
-        "title": "Financial Management & Bookkeeping",
-        "desc": "Cash flow recording, automatic profit-loss, stock reports & spreadsheet export.",
-        "features": ["Cash Flow", "Auto Profit-Loss", "Excel Export"],
-        "price": "From $200"
+        "id": "company-pro",
+        "title": "Company Profile Pro",
+        "desc": "Advanced company profile with more complete features and premium design.",
+        "features": ["Premium Design", "Complete Features", "Advanced SEO", "Contact Integration"],
+        "price": "Rp 7.5M",
+        "eta": "7 working days",
+        "renewalHint": "Non-member renewal: Rp 3.0M/yr",
+        "memberHint": "Member: infra renewal Rp 1.8M/yr + care Rp 300K/mo",
+        "memberBenefit": "Website is maintained & cared for routinely (updates, backup, monitoring) during membership."
+      },
+      {
+        "id": "toko-katalog",
+        "title": "Catalog Store",
+        "desc": "Online store website with a neat and easily manageable product catalog.",
+        "features": ["Product Catalog", "Product Management", "Clean Display", "Product Search"],
+        "price": "Rp 7.5M",
+        "eta": "5 working days",
+        "renewalHint": "Non-member renewal: Rp 3.0M/yr",
+        "memberHint": "Member: infra renewal Rp 1.8M/yr + care Rp 250K/mo",
+        "memberBenefit": "Website is maintained & cared for routinely (updates, backup, monitoring) during membership."
+      },
+      {
+        "id": "toko-online-pro",
+        "title": "Online Store Pro",
+        "desc": "Complete online store with ordering system, payment integration, and order management.",
+        "features": ["Ordering System", "Payment Integration", "Order Management", "Admin Dashboard"],
+        "price": "Rp 15.0M",
+        "eta": "10 working days",
+        "renewalHint": "Non-member renewal: Rp 5.0M/yr",
+        "memberHint": "Member: infra renewal Rp 3.0M/yr + care Rp 500K/mo",
+        "memberBenefit": "Website is maintained & cared for routinely (updates, backup, monitoring) during membership."
       }
     ],
-    "orderBtn": "Order This Package"
+    "orderBtn": "Order This Package",
+    "customNote": "Need a Custom Web App / 3D? Price based on scope — consult first.",
+    "warrantyNote": "1-month warranty after build for non-members. Members get routine maintenance during membership.",
+    "domainNote": "Default domain is free. Custom domains (e.g. .com upfront) and domain renewals incur additional fees (domain difference).",
+    "taxNote": "Prices exclude tax/third-party transaction fees if applied by the client or payment gateway."
   },
   "luxury": {
     "label": "3D Car Configurator",
     "title": "See Parts Fitted Before You Buy.",
     "subtitle": "Interactive 3D preview, real-time fitment matching by make, model, and year. Make sure it fits before checkout.",
-    "cta": "Check Part Fitment"
+    "cta": "Check Part Fitment",
+    "note": "Custom 3D/Web App pricing based on scope — includes infra + admin, retainer/SLA. 1-month warranty after build for non-members."
   },
   "academic": {
     "label": "Academic Support",
     "title": "Professional Assistance for Your College Assignments.",
-    "subtitle": "Application/web development for final projects, technical papers/reports, data analysis, presentations.",
+    "subtitle": "Application/web development for final projects, technical papers/reports, data analysis, presentations, and daily assignment joki service.",
     "deadlineLabel": "Select Deadline",
     "deadlines": ["1 Week", "2 Weeks", "1 Month"],
-    "cta": "Consult Now"
+    "cta": "Consult Now",
+    "jokiPrice": "From Rp 25K",
+    "jokiNote": "Assignment/Joki service: 1–7 days. Covers PPT, homework, papers, posters, internship reports, essays, and basic coding.",
+    "warrantyNote": "1-month warranty after build for non-members.",
+    "taxNote": "Prices exclude tax/third-party transaction fees if applied by the client or payment gateway.",
+    "jokiCategories": {
+      "sekolah": [
+        "PPT / Presentation",
+        "Homework / Practice Questions",
+        "Papers & Clippings",
+        "Poster / Infographic / Pamphlet",
+        "Internship Report (Vocational School)",
+        "Essay, Short Story, & Poetry",
+        "Basic IT / Coding Practice"
+      ],
+      "kuliah": [
+        "Papers & Academic Paper",
+        "Journal & Journal Review",
+        "Thesis / Final Project / Master's Thesis",
+        "Paraphrase & Turnitin Check",
+        "Presentation (PPT) & Script",
+        "Coding Project & Application",
+        "Design & Architecture",
+        "Translate & Proofreading"
+      ],
+      "instansi": [
+        "Excel / Google Sheets Data Input & Processing",
+        "Work Report / Business Proposal / LPJ",
+        "Graphic Design",
+        "CV, Cover Letter, & Portfolio",
+        "Video & Content Editing"
+      ]
+    }
   },
   "portfolio": {
     "label": "Portfolio",
@@ -157,6 +221,16 @@
       "deadline": "Target Completion",
       "features": "Additional Features",
       "submit": "Send Brief via WhatsApp",
+      "priceLabel": "Estimated Price",
+      "priceMap": {
+        "UMKM & Systems": "Rp 2.5M – Rp 15M (by package)",
+        "3D Configurator": "Based on scope — consult",
+        "Academic Project": "From Rp 25K (joki) / based on scope (app)",
+        "Other": "Based on scope"
+      },
+      "warrantyNote": "1-month warranty after build for non-members.",
+      "domainNote": "Default domain is free. Custom domains & domain renewals incur additional fees.",
+      "taxNote": "Prices exclude tax/third-party transaction fees if applied by the client or payment gateway.",
       "preview": {
         "title": "Message preview",
         "hint": "Your WhatsApp message, in real time",
@@ -168,6 +242,7 @@
   },
   "footer": {
     "desc": "A grounded digital studio. We help UMKM, businesses, and students grow through appropriate technology.",
+    "note": "Prices exclude tax/third-party transaction fees if applied by the client or payment gateway. Default domain is free; custom domains and domain renewals incur additional fees (domain difference). 1-month warranty after build for non-members.",
     "rights": "All Rights Reserved.",
     "socialTitle": "Social media",
     "exploreTitle": "Explore",

@@ -40,14 +40,16 @@ function FloatingField({ id, label, value, onChange, placeholder, type = 'text',
 }
 
 function WhatsAppPreview({ form, otherService, t, isTyping, reduceMotion }) {
-  const { preview } = t.order.form;
+  const { preview, priceMap, priceLabel, taxNote, warrantyNote, domainNote } = t.order.form;
   const service = form.service === t.order.form.otherService
     ? otherService || `[${t.order.form.otherService}]`
     : form.service;
+  const estPrice = priceMap?.[form.service] || priceMap?.['Lainnya'] || priceMap?.['Other'] || 'Sesuai scope';
 
   const lines = [
     [`${t.order.form.name}:`, form.name || `[${t.order.form.name}]`],
     [`${t.order.form.serviceType}:`, service || `[${t.order.form.serviceType}]`],
+    [`${priceLabel || 'Estimasi Harga'}:`, estPrice],
     [`${t.order.form.budget}:`, form.budget || `[${t.order.form.budget}]`],
     [`${t.order.form.deadline}:`, form.deadline || `[${t.order.form.deadline}]`],
     [`${t.order.form.features}:`, form.features || `[${t.order.form.features}]`],
@@ -123,6 +125,13 @@ function WhatsAppPreview({ form, otherService, t, isTyping, reduceMotion }) {
                   </p>
                 ))}
               </div>
+              {(warrantyNote || domainNote || taxNote) && (
+                <div className="mt-2 space-y-0.5 text-[10px] italic text-on-surface-variant/70">
+                  {warrantyNote && <p>{warrantyNote}</p>}
+                  {domainNote && <p>{domainNote}</p>}
+                  {taxNote && <p>{taxNote}</p>}
+                </div>
+              )}
               <div className="mt-2 flex items-center justify-end gap-1 text-[10px] text-on-surface-variant/70">
                 <span>12:08</span>
                 <Check size={12} className="text-primary" aria-label={preview.sent} />
@@ -190,11 +199,14 @@ export default function OrderBuilderSection({ t }) {
   const handleSubmit = (event) => {
     event.preventDefault();
     const service = form.service === t.order.form.otherService ? otherService : form.service;
-    const message = `Halo itena., saya ingin memesan jasa.\n\n*Nama:* ${form.name}\n*Layanan:* ${service}\n*Budget:* ${form.budget}\n*Target Selesai:* ${form.deadline}\n*Fitur Tambahan:* ${form.features}`;
+    const estPrice = t.order.form.priceMap?.[form.service]
+      || t.order.form.priceMap?.['Lainnya']
+      || t.order.form.priceMap?.['Other']
+      || 'Sesuai scope';
+    const message = `Halo itena., saya ingin memesan jasa.\n\n*Nama:* ${form.name}\n*Layanan:* ${service}\n*Estimasi Harga:* ${estPrice}\n*Budget:* ${form.budget}\n*Target Selesai:* ${form.deadline}\n*Fitur Tambahan:* ${form.features}\n\n_${t.order.form.warrantyNote || ''}_\n_${t.order.form.domainNote || ''}_\n_${t.order.form.taxNote || ''}_`;
     const whatsappUrl = `https://wa.me/62895352067354?text=${encodeURIComponent(message)}`;
     setIsSubmitted(true);
 
-    // Reserve the tab during the user gesture, then navigate after the success animation.
     const whatsappWindow = window.open('about:blank', '_blank');
     if (whatsappWindow) {
       whatsappWindow.opener = null;
@@ -234,6 +246,11 @@ export default function OrderBuilderSection({ t }) {
       transition: { duration: reduceMotion ? 0.2 : 0.45, ease: [0.22, 1, 0.36, 1] },
     },
   };
+
+  const currentEstimate = t.order.form.priceMap?.[form.service]
+    || t.order.form.priceMap?.['Lainnya']
+    || t.order.form.priceMap?.['Other']
+    || 'Sesuai scope';
 
   return (
     <section
@@ -352,6 +369,10 @@ export default function OrderBuilderSection({ t }) {
                 );
               })}
             </div>
+            <p className="mt-2 text-xs text-on-surface-variant">
+              <span className="font-semibold text-primary">{t.order.form.priceLabel || 'Estimasi Harga'}:</span>{' '}
+              {currentEstimate}
+            </p>
             <AnimatePresence initial={false}>
               {form.service === t.order.form.otherService && (
                 <motion.div
@@ -462,6 +483,11 @@ export default function OrderBuilderSection({ t }) {
               </AnimatePresence>
               {t.order.form.submit}
             </motion.button>
+            <div className="mt-2 space-y-0.5 text-center text-[11px] text-on-surface-variant">
+              {t.order.form.warrantyNote && <p>{t.order.form.warrantyNote}</p>}
+              {t.order.form.domainNote && <p>{t.order.form.domainNote}</p>}
+              {t.order.form.taxNote && <p className="italic">{t.order.form.taxNote}</p>}
+            </div>
           </motion.div>
         </motion.form>
         <div className="order-3 lg:col-start-1 lg:row-start-2">

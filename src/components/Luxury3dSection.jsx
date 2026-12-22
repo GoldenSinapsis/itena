@@ -124,6 +124,12 @@ export default function Luxury3dSection({ t }) {
                   <Wrench size={14} /> Fitment real-time by merk, model & tahun
                 </span>
               </div>
+
+              {t.luxury.note && (
+                <p className="mt-3 text-[11px] text-surface/50 max-w-md">
+                  {t.luxury.note}
+                </p>
+              )}
             </div>
 
             <motion.div

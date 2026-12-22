@@ -35,6 +35,11 @@ export default function Footer({ t }) {
               <img src={logo} alt="" />
             </a>
             <p className="itena-footer__description">{t.footer.desc}</p>
+            {t.footer.note && (
+              <p className="itena-footer__note text-xs text-on-surface-variant mt-2 max-w-xs">
+                {t.footer.note}
+              </p>
+            )}
             <ul className="itena-footer__socials" aria-label={t.footer.socialTitle}>
               {socialLinks.map(({ name, href, viewBox, path }) => (
                 <li className="itena-footer__social-item" key={name}>
